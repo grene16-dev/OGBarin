@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OGBarin Mind Test Client</title>
+  <style>
+    :root {
+      --bg: #0f1319;
+      --panel: #171d26;
+      --line: #2a3544;
+      --text: #e9eef7;
+      --muted: #90a0b8;
+      --user: #1f2b3b;
+      --npc: #202836;
+      --sys: #2d2430;
+      --ok: #8cc9a4;
+      --bad: #e6a1a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 0% 0%, #1b2638 0%, var(--bg) 60%);
+      font-family: Segoe UI, Tahoma, sans-serif;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 22px; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #111722;
+      color: var(--text);
+      padding: 9px 10px;
+      font-size: 14px;
+    }
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .buttons button { width: auto; cursor: pointer; }
+    .transcript {
+      height: 56vh;
+      overflow: auto;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #101721;
+    }
+    .msg {
+      margin: 6px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      white-space: pre-wrap;
+      line-height: 1.3;
+    }
+    .msg.user { background: var(--user); }
+    .msg.npc { background: var(--npc); }
+    .msg.system { background: var(--sys); }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .ok { color: var(--ok); }
+    .bad { color: var(--bad); }
+    details {
+      margin-top: 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      background: #111722;
+    }
+    pre { margin: 0; overflow: auto; }
+    .composer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    @media (max-width: 900px) {
+      .controls { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+      .composer { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h1>OGBarin Mind Test Client</h1>
+      <div class="controls">
+        <div class="field">
+          <label for="player_id">player_id</label>
+          <input id="player_id" value="tester" />
+        </div>
+        <div class="field">
+          <label for="npc_id">npc_id</label>
+          <input id="npc_id" value="ogbarin" />
+        </div>
+        <div class="field">
+          <label for="role_id">role_id</label>
+          <select id="role_id">
+            <option value="barkeep" selected>barkeep</option>
+            <option value="vendor">vendor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="session_id">session_id</label>
+          <input id="session_id" />
+        </div>
+        <div class="field">
+          <label for="seed">seed (optional)</label>
+          <input id="seed" type="number" placeholder="blank = null" />
+        </div>
+        <div class="field">
+          <label for="include_debug">include_debug</label>
+          <input id="include_debug" type="checkbox" />
+        </div>
+      </div>
+      <div class="buttons" style="margin-top:10px;">
+        <button id="new_session_btn" type="button">New Session</button>
+        <button id="reset_btn" type="button">Reset Relationship</button>
+        <button id="clear_btn" type="button">Clear UI</button>
+      </div>
+      <div id="status_line" class="status">Ready.</div>
+    </div>
+
+    <div class="panel">
+      <div id="transcript" class="transcript"></div>
+      <div class="composer" style="margin-top:10px;">
+        <textarea id="text" placeholder="Type your message. Enter to send, Shift+Enter for newline."></textarea>
+        <button id="send_btn" type="button">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const playerEl = document.getElementById("player_id");
+    const npcEl = document.getElementById("npc_id");
+    const roleEl = document.getElementById("role_id");
+    const sessionEl = document.getElementById("session_id");
+    const seedEl = document.getElementById("seed");
+    const debugEl = document.getElementById("include_debug");
+    const textEl = document.getElementById("text");
+    const transcriptEl = document.getElementById("transcript");
+    const statusEl = document.getElementById("status_line");
+
+    function randomSessionId() {
+      if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+      }
+      const r = Math.random().toString(16).slice(2);
+      return "s-" + Date.now().toString(16) + "-" + r;
+    }
+
+    function nowStamp() {
+      return new Date().toLocaleTimeString();
+    }
+
+    function setStatus(status, ok = true) {
+      statusEl.className = "status " + (ok ? "ok" : "bad");
+      statusEl.textContent = "[" + nowStamp() + "] " + status;
+    }
+
+    function appendMessage(kind, text) {
+      const el = document.createElement("div");
+      el.className = "msg " + kind;
+      el.textContent = text;
+      transcriptEl.appendChild(el);
+      transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    }
+
+    function appendJsonDebug(obj) {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Unexpected response shape (debug)";
+      const pre = document.createElement("pre");
+      pre.textContent = JSON.stringify(obj, null, 2);
+      details.appendChild(summary);
+      details.appendChild(pre);
+      transcriptEl.appendChild(details);
+      transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    }
+
+    function parseOptionalSeed() {
+      const raw = (seedEl.value || "").trim();
+      if (!raw) return null;
+      const n = Number.parseInt(raw, 10);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function optionalString(value) {
+      const v = (value || "").trim();
+      return v ? v : null;
+    }
+
+    async function postJson(path, payload) {
+      const res = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      let body;
+      try {
+        body = await res.json();
+      } catch (err) {
+        body = { detail: "Non-JSON response", raw: String(err) };
+      }
+      return { status: res.status, ok: res.ok, body };
+    }
+
+    async function sendTurn() {
+      const msg = (textEl.value || "").trim();
+      const playerId = (playerEl.value || "").trim();
+      if (!playerId) {
+        appendMessage("system", "System: player_id is required.");
+        setStatus("Validation error: player_id required", false);
+        return;
+      }
+      if (!msg) return;
+
+      appendMessage("user", "You: " + msg);
+      textEl.value = "";
+
+      const payload = {
+        npc_id: optionalString(npcEl.value),
+        player_id: playerId,
+        text: msg,
+        role_id: (roleEl.value || "barkeep").trim() || "barkeep",
+        session_id: optionalString(sessionEl.value),
+        seed: parseOptionalSeed(),
+        include_debug: Boolean(debugEl.checked),
+      };
+
+      try {
+        const { status, ok, body } = await postJson("/turn", payload);
+        setStatus("POST /turn -> HTTP " + status, ok);
+        if (!ok) {
+          appendMessage("system", "System: " + (body.detail || JSON.stringify(body)));
+          return;
+        }
+
+        if (body.session_id) {
+          sessionEl.value = body.session_id;
+        }
+
+        if (Array.isArray(body.lines)) {
+          if (body.lines.length === 0) {
+            appendMessage("npc", "NPC: (no lines)");
+          } else {
+            for (const line of body.lines) {
+              appendMessage("npc", String(line));
+            }
+          }
+        } else if (typeof body.reply === "string") {
+          appendMessage("npc", body.reply);
+        } else {
+          appendMessage("system", "System: Response parsed but no standard reply shape.");
+          appendJsonDebug(body);
+        }
+      } catch (err) {
+        appendMessage("system", "System: request error: " + String(err));
+        setStatus("Network error on /turn", false);
+      }
+    }
+
+    async function resetRelationship() {
+      const npcId = (npcEl.value || "").trim();
+      const playerId = (playerEl.value || "").trim();
+      if (!npcId || !playerId) {
+        appendMessage("system", "System: npc_id and player_id are required for reset.");
+        setStatus("Validation error on /reset", false);
+        return;
+      }
+      try {
+        const { status, ok, body } = await postJson("/reset", { npc_id: npcId, player_id: playerId });
+        setStatus("POST /reset -> HTTP " + status, ok);
+        if (!ok) {
+          appendMessage("system", "System: reset failed: " + (body.detail || JSON.stringify(body)));
+          return;
+        }
+        appendMessage("system", "(Relationship reset: npc_id + player_id)");
+      } catch (err) {
+        appendMessage("system", "System: reset error: " + String(err));
+        setStatus("Network error on /reset", false);
+      }
+    }
+
+    document.getElementById("send_btn").addEventListener("click", sendTurn);
+    document.getElementById("new_session_btn").addEventListener("click", () => {
+      sessionEl.value = randomSessionId();
+      appendMessage("system", "System: new session id generated.");
+    });
+    document.getElementById("reset_btn").addEventListener("click", resetRelationship);
+    document.getElementById("clear_btn").addEventListener("click", () => {
+      transcriptEl.innerHTML = "";
+      setStatus("Transcript cleared.", true);
+    });
+    textEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendTurn();
+      }
+    });
+
+    sessionEl.value = randomSessionId();
+    setStatus("Ready. Session initialized.", true);
+  </script>
+</body>
+</html>

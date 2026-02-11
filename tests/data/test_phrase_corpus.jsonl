@@ -1,0 +1,5 @@
+{"role_id":"barkeep","intent":"question","text":"Barkeep: Questions are cheap.","tags":["barkeep"],"weight":1.0}
+{"role_id":"barkeep","intent":"greet","text":"Barkeep: You did not knock.","tags":["barkeep"],"weight":1.0}
+{"role_id":"vendor","intent":"question","text":"Vendor: Depends what you are buying.","tags":["vendor"],"weight":1.0}
+{"role_id":"vendor","intent":"haggle","text":"Vendor: Price does not move. Conditions do.","tags":["vendor"],"weight":1.0}
+{"role_id":"vendor","intent":"greet","text":"Vendor: Do not touch anything.","tags":["vendor"],"weight":1.0}

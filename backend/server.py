@@ -23,17 +23,19 @@ from __future__ import annotations
 
 import logging
 import os
+from pathlib import Path
 from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from backend.barin.engine import (
     EngineRuntime,
     create_runtime,
     orchestrate_turn,
-    reset_runtime,
+    relationship_key,
+    save_engine,
 )
 from backend.barin.roles import BarkeepRole, ROLE_MAP
 
@@ -44,6 +46,7 @@ logger = logging.getLogger(__name__)
 
 
 app = FastAPI(title="OGBarin Server", version="0.1.0")
+WEB_INDEX = Path(__file__).resolve().parent / "web" / "index.html"
 
 RUNTIME: EngineRuntime
 
@@ -77,6 +80,11 @@ class TurnResponse(BaseModel):
     debug: Optional[Dict[str, Any]] = None
 
 
+class ResetRequest(BaseModel):
+    npc_id: str = Field(..., min_length=1)
+    player_id: str = Field(..., min_length=1)
+
+
 # -------------------------
 # Routes
 # -------------------------
@@ -86,240 +94,9 @@ def _startup() -> None:
     RUNTIME = create_runtime(role_plugin=BarkeepRole(), persist_enabled=_PERSIST_ENABLED)
 
 
-@app.get("/", response_class=HTMLResponse)
-def index() -> HTMLResponse:
-    html = """<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OGBarin</title>
-  <style>
-    :root {
-      --bg: #101218;
-      --panel: #171a22;
-      --muted: #8f97ab;
-      --text: #e9edf7;
-      --accent: #77b0ff;
-      --line: #2a3142;
-      --user: #1e2431;
-      --barin: #1d2736;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(1200px 700px at 10% 0%, #1a2130 0%, var(--bg) 60%);
-      color: var(--text);
-    }
-    .wrap {
-      max-width: 920px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      letter-spacing: 0.4px;
-    }
-    .controls, .composer {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-    }
-    .controls {
-      grid-template-columns: 1fr 1fr auto auto;
-      align-items: end;
-      margin-bottom: 12px;
-    }
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input, textarea, button {
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #111521;
-      color: var(--text);
-      padding: 10px;
-      font-size: 14px;
-    }
-    button {
-      width: auto;
-      cursor: pointer;
-      background: #1b2332;
-    }
-    button.primary {
-      background: #233a5e;
-      border-color: #32568d;
-    }
-    .transcript {
-      height: 56vh;
-      overflow: auto;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .msg {
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin: 6px 0;
-      white-space: pre-wrap;
-      line-height: 1.35;
-      border: 1px solid var(--line);
-    }
-    .msg.user { background: var(--user); }
-    .msg.barin { background: var(--barin); }
-    .hint {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 6px;
-    }
-    .composer textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <h1>OGBarin Chat</h1>
-
-    <div class="controls">
-      <div class="field">
-        <label for="playerId">player_id</label>
-        <input id="playerId" value="john" />
-      </div>
-      <div class="field">
-        <label for="seed">seed (optional)</label>
-        <input id="seed" placeholder="blank = random session RNG" />
-      </div>
-      <button id="resetBtn" type="button">Reset</button>
-      <button id="clearBtn" type="button">Clear Transcript</button>
-    </div>
-
-    <div id="transcript" class="transcript"></div>
-
-    <div class="composer">
-      <textarea id="text" placeholder="Type a message for Barin..."></textarea>
-      <div>
-        <button id="sendBtn" type="button" class="primary">Send</button>
-      </div>
-      <div class="hint">Enter to send. Shift+Enter for newline.</div>
-    </div>
-  </div>
-
-  <script>
-    const transcript = document.getElementById("transcript");
-    const textEl = document.getElementById("text");
-    const playerEl = document.getElementById("playerId");
-    const seedEl = document.getElementById("seed");
-    const sendBtn = document.getElementById("sendBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const clearBtn = document.getElementById("clearBtn");
-
-    let sessionId = null;
-
-    function append(role, text) {
-      const el = document.createElement("div");
-      el.className = "msg " + role;
-      el.textContent = text;
-      transcript.appendChild(el);
-      transcript.scrollTop = transcript.scrollHeight;
-    }
-
-    function parseSeed() {
-      const raw = (seedEl.value || "").trim();
-      if (!raw) return null;
-      const n = Number.parseInt(raw, 10);
-      return Number.isFinite(n) ? n : null;
-    }
-
-    async function sendTurn() {
-      const text = (textEl.value || "").trim();
-      const playerId = (playerEl.value || "").trim() || "john";
-      const seed = parseSeed();
-      if (!text) return;
-
-      append("user", "You: " + text);
-      textEl.value = "";
-
-      const payload = {
-        player_id: playerId,
-        text: text,
-        seed: seed,
-      };
-      if (sessionId) payload.session_id = sessionId;
-
-      try {
-        const res = await fetch("/turn", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          append("barin", "Error: " + (data.detail || JSON.stringify(data)));
-          return;
-        }
-
-        sessionId = data.session_id || sessionId;
-        const lines = Array.isArray(data.lines)
-          ? data.lines
-          : (Array.isArray(data.result?.lines) ? data.result.lines : []);
-        if (lines.length === 0) {
-          append("barin", "Barin: (no lines)");
-        } else {
-          for (const line of lines) {
-            append("barin", line);
-          }
-        }
-      } catch (err) {
-        append("barin", "Network error: " + String(err));
-      }
-    }
-
-    async function resetSession() {
-      const playerId = (playerEl.value || "").trim() || "john";
-      try {
-        const res = await fetch("/reset", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ player_id: playerId }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          append("barin", "Reset error: " + (data.detail || JSON.stringify(data)));
-          return;
-        }
-        sessionId = null;
-        append("barin", "System: reset complete.");
-      } catch (err) {
-        append("barin", "Reset network error: " + String(err));
-      }
-    }
-
-    sendBtn.addEventListener("click", sendTurn);
-    resetBtn.addEventListener("click", resetSession);
-    clearBtn.addEventListener("click", () => { transcript.innerHTML = ""; });
-    textEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendTurn();
-      }
-    });
-  </script>
-</body>
-</html>"""
-    return HTMLResponse(html)
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(WEB_INDEX)
 
 
 @app.get("/health")
@@ -356,6 +133,8 @@ def turn(req: TurnRequest) -> TurnResponse:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     debug = result.debug if req.include_debug else None
+    merged_meta: Dict[str, Any] = dict(result.meta or {})
+    merged_meta.update(meta)
 
     return TurnResponse(
         session_id=result.session_id,
@@ -368,16 +147,40 @@ def turn(req: TurnRequest) -> TurnResponse:
         irreversible_fired=result.irreversible_fired,
         need_prompt_next=result.need_prompt_next,
         brief_reply=result.brief_reply,
-        meta=meta or None,
+        meta=merged_meta or None,
         debug=debug,
     )
 
 
 @app.post("/reset")
-def reset() -> Dict[str, Any]:
+def reset(req: ResetRequest) -> Dict[str, Any]:
     """
-    DEV ONLY: resets in-memory state (and sessions).
-    If BARIN_PERSIST=1, this will reload from disk (does not delete file).
+    Relationship-only reset scoped to (npc_id, player_id).
     """
-    reset_runtime(RUNTIME)
-    return {"ok": True, "persist_enabled": _PERSIST_ENABLED}
+    rel_key = relationship_key(req.npc_id, req.player_id)
+    removed_player = RUNTIME.mind.players.pop(rel_key, None) is not None
+
+    removed_sessions = 0
+    for sid, meta in list(RUNTIME.session_meta.items()):
+        if meta.get("npc_id") == req.npc_id and meta.get("player_id") == req.player_id:
+            RUNTIME.sessions.pop(sid, None)
+            RUNTIME.session_meta.pop(sid, None)
+            RUNTIME.session_started_visit.pop(sid, None)
+            removed_sessions += 1
+
+    if removed_player:
+        RUNTIME.dirty = True
+        RUNTIME.dirty_turns = max(1, int(RUNTIME.dirty_turns))
+    if RUNTIME.persist_enabled and RUNTIME.dirty:
+        save_engine(RUNTIME.mind)
+        RUNTIME.dirty = False
+        RUNTIME.dirty_turns = 0
+
+    return {
+        "ok": True,
+        "scope": "relationship",
+        "npc_id": req.npc_id,
+        "player_id": req.player_id,
+        "removed_relationship": removed_player,
+        "removed_sessions": removed_sessions,
+    }

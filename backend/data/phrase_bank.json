@@ -1,0 +1,32 @@
+{
+  "barkeep": {
+    "question": [
+      "Barin: You're circling the same thing.",
+      "Barin: Ask better and you might get farther."
+    ],
+    "smalltalk": [
+      "Barin: Speak, then.",
+      "Barin: Keep it brief."
+    ],
+    "confession": [
+      "Barin: That's one way to make yourself known."
+    ]
+  },
+  "vendor": {
+    "question": [
+      "Barin: Depends what you're buying.",
+      "Barin: Ask price or ask risk."
+    ],
+    "smalltalk": [
+      "Barin: Browse fast.",
+      "Barin: Talk is expensive."
+    ],
+    "complain": [
+      "Barin: Complaints cost extra time."
+    ],
+    "reflect": [
+      "Barin: If you want a deal, say so."
+    ]
+  }
+}
+

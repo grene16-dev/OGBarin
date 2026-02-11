@@ -79,6 +79,53 @@ class TestRolePlugins(unittest.TestCase):
         self.assertIn("ogbarin:shared_player", runtime.mind.players)
         self.assertIn("ogvendor:shared_player", runtime.mind.players)
 
+    def test_vendor_voice_diverges_from_barkeep_scaffolding(self) -> None:
+        vendor_runtime = create_runtime(role_plugin=self.roles_fixture["vendor"], persist_enabled=False)
+        result = orchestrate_turn(
+            vendor_runtime,
+            npc_id="ogvendor",
+            player_id="vendor_voice_user",
+            text="hello",
+            session_id="vendor-voice-s1",
+            seed=123,
+            include_greeting=True,
+            role_plugin=self.roles_fixture["vendor"],
+        )
+        out = "\n".join(result.lines)
+        self.assertNotIn("You didn't knock.", out)
+        self.assertNotIn("I listen longer than most", out)
+        self.assertTrue(any(line.startswith("Vendor:") for line in result.lines))
+
+    def test_vendor_haggle_stance_is_explicit(self) -> None:
+        vendor_runtime = create_runtime(role_plugin=self.roles_fixture["vendor"], persist_enabled=False)
+        result = orchestrate_turn(
+            vendor_runtime,
+            npc_id="ogvendor",
+            player_id="vendor_haggle_user",
+            text="I'll pay half.",
+            session_id="vendor-haggle-s1",
+            seed=123,
+            include_greeting=True,
+            role_plugin=self.roles_fixture["vendor"],
+        )
+        out = "\n".join(result.lines)
+        self.assertTrue(
+            any(
+                s in out.lower()
+                for s in [
+                    "terms",
+                    "price",
+                    "discount",
+                    "cheaper",
+                    "margin",
+                    "scope",
+                    "volume",
+                    "tradeoffs",
+                ]
+            ),
+            "Expected a deterministic vendor haggle stance line.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

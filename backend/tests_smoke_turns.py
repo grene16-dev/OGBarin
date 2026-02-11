@@ -37,6 +37,7 @@ from backend.barin.engine import (
     # These exist in your engine per reports; if you rename, update here:
     start_visit,
     barin_greeting,
+    ESCALATION_ELIGIBLE_INTENTS,
     FEATURE_RUMOR_TO_MEMORY,
 )
 
@@ -318,6 +319,83 @@ class TestProcessTurnSmoke(unittest.TestCase):
         session2 = TurnSession(is_first_turn=False, rng_seed=seed)
         r2 = process_turn(self.mind, self.p, "why does this matter?", session=session2)
         self.assertFalse(r2.hint_used, "Pause gate should prevent consecutive hints even under identical RNG.")
+
+    def test_forced_recognition_by_turn_five_non_low_effort(self) -> None:
+        session = TurnSession(is_first_turn=True, rng_seed=42)
+        turns = [
+            "hello there traveler",
+            "still listening to you",
+            "i am trying to understand",
+            "we are still talking",
+            "this keeps going",
+        ]
+        fifth = None
+        for i, text in enumerate(turns, start=1):
+            r = process_turn(self.mind, self.p, text, session=session)
+            if i == 5:
+                fifth = r
+        self.assertIsNotNone(fifth)
+        self.assertTrue(get_flag(self.p, "recognition_fired", False))
+        self.assertIsNotNone(get_flag(self.p, "recognition_followup_pending", None))
+        self.assertTrue(bool(fifth.lines), "Expected a non-empty recognition turn output by turn 5.")
+
+    def test_post_recognition_escalation_next_turn_once(self) -> None:
+        session = TurnSession(is_first_turn=True, rng_seed=77)
+        setup_turns = [
+            "hello there traveler",
+            "still listening to you",
+            "i am trying to understand",
+            "we are still talking",
+            "this keeps going",
+        ]
+        for text in setup_turns:
+            _ = process_turn(self.mind, self.p, text, session=session)
+
+        self.assertTrue(get_flag(self.p, "recognition_fired", False))
+        self.assertTrue(get_flag(self.p, "recognition_followup_pending", False))
+
+        intent_to_probe_text = {
+            "question": "what happens if i stay?",
+            "reflect": "i wonder what happens next.",
+            "confession": "i confess i keep coming back.",
+        }
+        chosen_intent = next(
+            (k for k in ("question", "reflect", "confession") if k in ESCALATION_ELIGIBLE_INTENTS),
+            None,
+        )
+        self.assertIsNotNone(chosen_intent, "No supported escalation intent available for probe.")
+        next_turn = process_turn(self.mind, self.p, intent_to_probe_text[str(chosen_intent)], session=session)
+        self.assertTrue(bool(next_turn.lines), "Expected one immediate follow-up line after recognition.")
+        self.assertFalse(get_flag(self.p, "recognition_followup_pending", True))
+        self.assertTrue(get_flag(self.p, "recognition_followup_done", False))
+
+        after = process_turn(self.mind, self.p, "and now what?", session=session)
+        self.assertFalse(get_flag(self.p, "recognition_followup_pending", True))
+
+    def test_onboarding_offer_triggers_for_new_player_help_query(self) -> None:
+        session = TurnSession(is_first_turn=True, rng_seed=5)
+        result = process_turn(self.mind, self.p, "what should i do first?", session=session)
+        out = "\n".join(result.lines)
+        self.assertIn("1) Tell me one true thing you want tonight.", out)
+        self.assertIn("2) Place one item on the bar. Describe it.", out)
+        self.assertTrue(get_flag(self.p, "onboarding_completed", False))
+
+    def test_anti_loop_breaker_forces_two_choice_offer(self) -> None:
+        session = TurnSession(is_first_turn=True, rng_seed=11)
+        set_flag(self.p, "onboarding_completed", True)
+        set_flag(self.p, "onboarding_stage", 2)
+        prompts = [
+            "what do you want",
+            "what should i do",
+            "what now",
+        ]
+        forced = None
+        for text in prompts:
+            forced = process_turn(self.mind, self.p, text, session=session)
+        self.assertIsNotNone(forced)
+        out = "\n".join(forced.lines)
+        self.assertIn("1) Tell me one true thing you want tonight.", out)
+        self.assertIn("2) Place one item on the bar. Describe it.", out)
 
 
 if __name__ == "__main__":

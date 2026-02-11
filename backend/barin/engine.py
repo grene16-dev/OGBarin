@@ -3,11 +3,16 @@ from __future__ import annotations
 import random
 import time
 import uuid
+import os
 from collections import Counter
+from collections import deque
 from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence
 
+from .phrase_bank import select_phrase
+from .realizer_contract import TurnPlan, TextRealizer
+from .realizers import DeterministicRealizer, ParaphraseRealizer, LLMRealizer, RetrievalRealizer
 from .role_contract import RolePlugin
 from .schema import BarinMind, PlayerModel, MemoryEvent
 from .state_store import load_mind, save_mind
@@ -57,6 +62,8 @@ class EngineRuntime:
 
     mind: BarinMind
     role_plugin: RolePlugin
+    text_realizer: TextRealizer
+    realizer_mode: str = "deterministic"
     persist_enabled: bool = False
     persist_every_n_turns: int = 1
     dirty: bool = False
@@ -65,6 +72,8 @@ class EngineRuntime:
     session_meta: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     session_started_visit: Dict[str, bool] = field(default_factory=dict)
     memory_index_by_player: Dict[str, Dict[str, Any]] = field(default_factory=dict)
+    phrase_cooldowns: Dict[str, deque[str]] = field(default_factory=dict)
+    recent_phrases_by_rel: Dict[str, deque[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -81,11 +90,73 @@ class OrchestratedTurnResult:
     brief_reply: bool = False
     state_changed: bool = False
     memory_added: bool = False
+    meta: Dict[str, Any] = field(default_factory=dict)
     debug: Dict[str, Any] = field(default_factory=dict)
 
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def canonicalize_phrase(text: str) -> str:
+    return " ".join((text or "").lower().split())
+
+
+def _strip_speaker_prefix(text: str) -> str:
+    raw = (text or "").strip()
+    for prefix in ("Barin:", "Barkeep:", "Vendor:"):
+        if raw.startswith(prefix):
+            return raw[len(prefix):].strip()
+    return raw
+
+
+def get_recent_phrases(runtime: EngineRuntime, rel_key: str) -> set[str]:
+    bucket = runtime.recent_phrases_by_rel.get(rel_key)
+    if bucket is None:
+        return set()
+    return {str(x) for x in bucket if str(x).strip()}
+
+
+def remember_phrase(runtime: EngineRuntime, rel_key: str, text: str) -> None:
+    core = _strip_speaker_prefix(text)
+    if not core:
+        return
+    bucket = runtime.recent_phrases_by_rel.get(rel_key)
+    if bucket is None:
+        bucket = deque(maxlen=12)
+        runtime.recent_phrases_by_rel[rel_key] = bucket
+    bucket.append(core)
+
+
+def _derive_prefer_tags(role_id: str, intent: str, p: PlayerModel, player_text_low: str = "") -> list[str]:
+    tags: list[str] = []
+    trust = float(getattr(p, "trust", 0.0) or 0.0)
+    if role_id == "vendor":
+        tags.extend(["transactional", "business_focused"])
+        if trust < 0.15:
+            tags.append("suspicious")
+        if intent in {"haggle", "clarify"} or any(k in player_text_low for k in ("half", "discount", "deal", "cheaper")):
+            tags.extend(["leverage_oriented", "clipped", "transactional"])
+    else:
+        tags.extend(["guarded", "watchful"])
+        if trust > 0.3:
+            tags.append("aloof")
+        if trust < -0.1:
+            tags.append("mildly_judgmental")
+    return tags
+
+
+def _select_realizer(mode: str) -> TextRealizer:
+    m = (mode or "deterministic").lower().strip()
+    if m == "paraphrase":
+        return ParaphraseRealizer()
+    if m == "retrieval":
+        return RetrievalRealizer(mode="baseline")
+    if m == "retrieval_fast":
+        return RetrievalRealizer(mode="fast")
+    if m == "llm":
+        return LLMRealizer()
+    return DeterministicRealizer()
 
 
 def sanitize_identifier(text: str) -> str:
@@ -329,6 +400,22 @@ MEMORY_HINT_LINES = [
     "Hm. That reminds me - {hint} You do that often, or only when you want something?",
     "Funny. I've heard that shape of story before - {hint} Tell me: habit, or hunger?",
     "That again? {hint} You're either consistent... or predictable.",
+]
+
+RECOGNITION_CALLBACK_LINES = [
+    "You already asked that.",
+    "You're circling the same question.",
+    "That wasn't your first question.",
+    "You're still here. That counts for something.",
+]
+
+POST_RECOGNITION_ESCALATION_LINES = [
+    # Option A — Conditional test
+    "Then decide whether you're staying.\nPeople who linger usually want something.",
+    # Option B — Risk framing
+    "Wanting isn't the problem.\nIt's what you're willing to lose by asking.",
+    # Option C — Forked implication
+    "If you tell me, I'll remember.\nIf you don't, I'll wonder why.",
 ]
 
 DEFAULT_LINES = [
@@ -728,15 +815,21 @@ def _update_runtime_memory_index(runtime: EngineRuntime, p: PlayerModel) -> None
 def create_runtime(
     *,
     role_plugin: RolePlugin,
+    text_realizer: Optional[TextRealizer] = None,
+    realizer_mode: Optional[str] = None,
     persist_enabled: bool = False,
     persist_every_n_turns: int = 1,
 ) -> EngineRuntime:
     """Create runtime with explicit role contract plugin."""
+    mode = (realizer_mode or os.getenv("OG_REALIZER_MODE", "deterministic")).lower().strip()
+    chosen_realizer = text_realizer if text_realizer is not None else _select_realizer(mode)
     mind = load_engine() if persist_enabled else BarinMind()
     every_n = max(1, int(persist_every_n_turns))
     return EngineRuntime(
         mind=mind,
         role_plugin=role_plugin,
+        text_realizer=chosen_realizer,
+        realizer_mode=mode,
         persist_enabled=persist_enabled,
         persist_every_n_turns=every_n,
     )
@@ -747,6 +840,8 @@ def reset_runtime(runtime: EngineRuntime) -> None:
     runtime.session_meta.clear()
     runtime.session_started_visit.clear()
     runtime.memory_index_by_player.clear()
+    runtime.phrase_cooldowns.clear()
+    runtime.recent_phrases_by_rel.clear()
     runtime.dirty = False
     runtime.dirty_turns = 0
     runtime.mind = load_engine() if runtime.persist_enabled else BarinMind()
@@ -812,20 +907,49 @@ def orchestrate_turn(
     `role_plugin` is optional per call; when omitted, runtime.role_plugin is used.
     """
     active_role = role_plugin if role_plugin is not None else runtime.role_plugin
+    role_id = getattr(active_role, "role_id", "barkeep")
     sid = _get_or_create_session(runtime, npc_id=npc_id, player_id=player_id, session_id=session_id, seed=seed)
     session = runtime.sessions[sid]
     if session.rng is None:
         session.rng = random.Random(session.rng_seed) if session.rng_seed is not None else random.Random()
 
     p = _get_player_for_session(runtime, sid, player_id, npc_id)
+    rel_key = relationship_key(npc_id, player_id)
+    recent_phrases = get_recent_phrases(runtime, rel_key)
 
     lines_out: list[str] = []
     if include_greeting and session.is_first_turn and (text.strip() != ""):
-        greet = barin_greeting(runtime.mind, p, rng=session.rng)
+        greet_phrase = select_phrase(
+            role_id,
+            "greet",
+            prefer_tags=_derive_prefer_tags(role_id, "greet", p, text.lower()),
+            avoid_texts=recent_phrases,
+            rng=session.rng,
+        )
+        greet = f"Barin: {greet_phrase}" if greet_phrase else barin_greeting(runtime.mind, p, rng=session.rng)
         if greet:
             lines_out.append(greet if greet.startswith("Barin:") else f"Barin: {greet}")
 
-    result = process_turn(runtime.mind, p, text, session=session, role_plugin=active_role, npc_id=npc_id)
+    cooldown_key = f"{relationship_key(npc_id, player_id)}:{sanitize_identifier(role_id)}"
+    cooldown = runtime.phrase_cooldowns.get(cooldown_key)
+    if cooldown is None:
+        cooldown = deque(maxlen=20)
+        runtime.phrase_cooldowns[cooldown_key] = cooldown
+    banned_phrases = list(cooldown)
+
+    result = process_turn(
+        runtime.mind,
+        p,
+        text,
+        session=session,
+        role_plugin=active_role,
+        npc_id=npc_id,
+        role_id=role_id,
+        session_id=sid,
+        banned_phrases=banned_phrases,
+        text_realizer=runtime.text_realizer,
+        recent_phrases=recent_phrases,
+    )
     lines_out.extend(result.lines)
 
     if result.memory_added:
@@ -867,10 +991,23 @@ def orchestrate_turn(
         brief_reply=result.brief_reply,
         state_changed=result.state_changed,
         memory_added=result.memory_added,
+        meta={"realizer_id": runtime.text_realizer.realizer_id, "realizer_mode": runtime.realizer_mode},
         debug=dict(result.debug),
     )
+    realizer_meta = result.debug.get("realizer_meta") if isinstance(result.debug, dict) else None
+    if isinstance(realizer_meta, dict):
+        orchestrated.meta.update(realizer_meta)
     post_processed = active_role.response_postprocess(orchestrated)
-    return post_processed if post_processed is not None else orchestrated
+    final = post_processed if post_processed is not None else orchestrated
+    final.lines = dedupe_preserve_order(final.lines)[:4]
+    for line in final.lines:
+        canon = canonicalize_phrase(line)
+        if canon:
+            cooldown.append(canon)
+        remember_phrase(runtime, rel_key, line)
+    if isinstance(final.debug, dict):
+        final.debug["realizer_id"] = runtime.text_realizer.realizer_id
+    return final
 
 
 ALLOWED_INTENTS = {
@@ -884,6 +1021,25 @@ ALLOWED_INTENTS = {
     "reflect",
     "smalltalk",
 }
+
+# Single source of truth: post-recognition escalation eligibility.
+ESCALATION_ELIGIBLE_INTENTS = {"question", "reflect", "confession"}
+
+ONBOARDING_QUERY_PHRASES = (
+    "what should i do",
+    "what do i do",
+    "what do i do first",
+    "what now",
+    "help",
+    "start",
+    "new here",
+    "what do you want",
+)
+
+
+def _is_onboarding_query(text_low: str) -> bool:
+    txt = text_low.strip()
+    return any(phrase in txt for phrase in ONBOARDING_QUERY_PHRASES)
 
 
 def infer_intent(text: str, text_low: str) -> str:
@@ -995,6 +1151,8 @@ def barin_reply(
     brief: bool = False,
     rng: Optional[random.Random] = None,
     turn_result: Optional[TurnResult] = None,
+    role_id: str = "barkeep",
+    recent_phrases: Optional[set[str]] = None,
 ) -> str:
     rr = rng if rng is not None else random
 
@@ -1026,9 +1184,14 @@ def barin_reply(
     txt = turn_ctx.text_low if turn_ctx is not None else player_text_low
     is_demand = is_demand_text(txt)
     resolved_intent = intent if intent is not None else infer_intent(player_text, player_text_low)
+    recent = set(recent_phrases or set())
+    prefer_tags = _derive_prefer_tags(role_id, resolved_intent, p, player_text_low)
 
     # 1) Highest priority: distance / danger / high-tier guardedness
     if d > 0.75:
+        phr = select_phrase(role_id, "refuse", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr)
+        if phr:
+            return out(phr, branch_type="distance")
         return out(pick_non_repeating(p, "distance_reply", DISTANCE_LINES, rng=rr), branch_type="distance")
 
     if (
@@ -1048,7 +1211,7 @@ def barin_reply(
         return out(line, branch_type="rumor")
 
     if resolved_intent == "question" and p.trust < 0.2:
-        line = pick_non_repeating(
+        line = select_phrase(role_id, "question", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr) or pick_non_repeating(
             p,
             "orientation",
             ORIENTATION_DISTANT + ORIENTATION_DISTANT_ALT,
@@ -1058,7 +1221,7 @@ def barin_reply(
 
     # 2) Demanding tone: Barin resents pressure (fear of irrelevance + control)
     if is_demand:
-        line = pick_non_repeating(
+        line = select_phrase(role_id, "refuse", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr) or pick_non_repeating(
             p,
             "tension_impatient",
             TENSION_IMPATIENT + TENSION_IMPATIENT_ALT,
@@ -1068,6 +1231,9 @@ def barin_reply(
 
     # 3) Low trust warning
     if trust < -0.4:
+        phr = select_phrase(role_id, "refuse", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr)
+        if phr:
+            return out(phr, branch_type="low_trust")
         return out(pick_non_repeating(p, "low_trust_reply", LOW_TRUST_LINES, rng=rr), branch_type="low_trust")
 
     # 4) Status flavor (rumor tier)
@@ -1094,16 +1260,19 @@ def barin_reply(
         and not p.flags.get("soft_win_seen")
     ):
         p.flags["soft_win_seen"] = True
+        p.flags["recognition_fired"] = True
+        p.flags["recognition_followup_pending"] = True
         line = pick_non_repeating(
             p,
             "soft_win",
             SOFT_WIN_RECOGNITION + SOFT_WIN_RECOGNITION_ALT,
             rng=rr,
         )
+        line = select_phrase(role_id, "recognition", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr) or line
         return out(line, branch_type="soft_win")
 
     if resolved_intent == "question" and p.trust >= 0.15 and not p.flags.get("soft_win_seen"):
-        line = pick_non_repeating(
+        line = select_phrase(role_id, "question", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr) or pick_non_repeating(
             p,
             "ack_pre_soft",
             ACK_PRE_SOFT_WIN,
@@ -1115,7 +1284,8 @@ def barin_reply(
         resolved_intent in {"question", "reflect"}
         and p.trust >= PATIENT_TENSION_TRUST_MIN
     ):
-        line = pick_non_repeating(
+        phrase_intent = "reflect" if resolved_intent == "reflect" else "question"
+        line = select_phrase(role_id, phrase_intent, prefer_tags=prefer_tags, avoid_texts=recent, rng=rr) or pick_non_repeating(
             p,
             "tension_patient",
             TENSION_PATIENT + TENSION_PATIENT_ALT,
@@ -1125,12 +1295,23 @@ def barin_reply(
 
     if p.flags.get("irreversible_fired"):
         pool = AFTERMATH_WARM if not p.flags.get("scar_impatient") else AFTERMATH_COLD
-        line = pick_non_repeating(p, "aftermath", pool, rng=rr)
+        line = select_phrase(role_id, "idle", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr) or pick_non_repeating(
+            p,
+            "aftermath",
+            pool,
+            rng=rr,
+        )
         return out(line, branch_type="aftermath")
 
     # 6) Default baseline
     if brief:
+        phr = select_phrase(role_id, "idle", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr)
+        if phr:
+            return out(phr)
         return out(pick_non_repeating(p, "default_reply_brief", DEFAULT_LINES_BRIEF, rng=rr))
+    phr = select_phrase(role_id, "idle", prefer_tags=prefer_tags, avoid_texts=recent, rng=rr)
+    if phr:
+        return out(phr)
     return out(pick_non_repeating(p, "default_reply", DEFAULT_LINES, rng=rr))
 
 
@@ -1142,6 +1323,11 @@ def process_turn(
     session: TurnSession,
     role_plugin: Optional[RolePlugin] = None,
     npc_id: str = "ogbarin",
+    role_id: str = "barkeep",
+    session_id: Optional[str] = None,
+    banned_phrases: Optional[list[str]] = None,
+    text_realizer: Optional[TextRealizer] = None,
+    recent_phrases: Optional[set[str]] = None,
 ) -> TurnResult:
     """
     Turn contract v0.2 (single source of truth for one interaction step).
@@ -1153,6 +1339,10 @@ def process_turn(
     - `session`: ephemeral session state (RNG, prompt cadence, turn index).
     - `role_plugin`: role contract that can restrict allowed intents.
     - `npc_id`: current NPC relationship id, used to scope state.
+    - `role_id`: active role id for realization.
+    - `session_id`: active session id for deterministic realization context.
+    - `banned_phrases`: cooldown phrases to avoid repeating.
+    - `text_realizer`: phrasing layer; deterministic if unset.
 
     Mutates:
     - player state (`p`): trust, interest, flags, memories, pause counters.
@@ -1185,6 +1375,7 @@ def process_turn(
     player_text = turn_ctx.text
     player_text_low = turn_ctx.text_low
     p.flags["npc_id"] = npc_id
+    recent_phrase_texts = set(recent_phrases or set())
 
     ensure_memory_cache(p, top_k=6)
 
@@ -1213,7 +1404,14 @@ def process_turn(
             warm_bonus = max(0, warm_bonus - 1)
         effective_interest_for_prompt = min(3, int(getattr(p, "interest", 1)) + warm_bonus)
         prompt_pool = PROMPT_LINES_WARM if effective_interest_for_prompt >= 2 else PROMPT_LINES_COLD
-        prompt_line = pick_non_repeating(p, "turn_prompt", prompt_pool, rng=rr)
+        prompt_intent = "greet" if session.is_first_turn else "idle"
+        prompt_line = select_phrase(
+            role_id,
+            prompt_intent,
+            prefer_tags=_derive_prefer_tags(role_id, prompt_intent, p, player_text_low),
+            avoid_texts=recent_phrase_texts,
+            rng=rr,
+        ) or pick_non_repeating(p, "turn_prompt", prompt_pool, rng=rr)
         res.lines.append(f"Barin: {prompt_line}")
         p.last_barin_line = prompt_line
         res.brief_reply = True
@@ -1237,9 +1435,61 @@ def process_turn(
     )
     res.intent = intent
 
+    # Onboarding + anti-loop breaker state (relationship-local via player flags).
+    stage = int(p.flags.get("onboarding_stage", 0))
+    completed = bool(p.flags.get("onboarding_completed", False))
+    if stage == 0 and session.is_first_turn:
+        stage = 1
+        p.flags["onboarding_stage"] = stage
+
+    stall_hit = _is_onboarding_query(player_text_low)
+    stall_log = p.flags.get("stall_recent")
+    if not isinstance(stall_log, list):
+        stall_log = []
+    stall_log.append(1 if stall_hit else 0)
+    stall_log = stall_log[-6:]
+    p.flags["stall_recent"] = stall_log
+    force_breaker = sum(int(x) for x in stall_log) > 2
+
     # Trust update (current signature)
     trust_update(p, turn_ctx)
     res.state_changed = True
+
+    if ((not completed) and stage >= 1 and stall_hit) or force_breaker:
+        wrapper_intent = "clarify" if role_id == "vendor" else "idle"
+        wrapper = select_phrase(
+            role_id,
+            wrapper_intent,
+            prefer_tags=_derive_prefer_tags(role_id, wrapper_intent, p, player_text_low),
+            avoid_texts=recent_phrase_texts,
+            rng=rr,
+        )
+        if not wrapper:
+            wrapper = (
+                "Choose one and mean it."
+                if role_id == "barkeep"
+                else "Pick one path and commit."
+            )
+        res.lines.append(f"Barin: {wrapper}")
+        res.lines.append("Barin: 1) Tell me one true thing you want tonight.")
+        res.lines.append("Barin: 2) Place one item on the bar. Describe it.")
+        p.flags["onboarding_stage"] = 2
+        p.flags["onboarding_completed"] = True
+        res.need_prompt_next = False
+        res.brief_reply = False
+        res.debug = {
+            "npc_id": npc_id,
+            "last_player_text": player_text,
+            "seed": session.rng_seed,
+            "trust": getattr(p, "trust", None),
+            "interest": getattr(p, "interest", None),
+            "visits": getattr(p, "visits", None),
+            "last_intent": p.flags.get("last_intent"),
+            "has_been_weighed": p.flags.get("has_been_weighed"),
+            "onboarding_choice_offered": True,
+            "anti_loop_forced": force_breaker,
+        }
+        return finalize_response()
 
     # Irreversible moment (current signature)
     moment = check_irreversible_flag(p)
@@ -1259,6 +1509,7 @@ def process_turn(
     # Low-effort path
     low = is_low_effort_text(player_text_low)
     res.low_effort = low
+    recognition_followup_due_now = bool(p.flags.get("recognition_followup_pending", False))
     if intent == "demand" or low:
         p.flags["negative_scar_strikes"] = int(p.flags.get("negative_scar_strikes", 0)) + 1
 
@@ -1274,7 +1525,13 @@ def process_turn(
             "Answers don't come to people who grab.",
             "They come to people who wait.",
         ]
-        scold = pick_non_repeating(p, "scold_reply", scold_lines, rng=rr)
+        scold = select_phrase(
+            role_id,
+            "scold",
+            prefer_tags=_derive_prefer_tags(role_id, "scold", p, player_text_low),
+            avoid_texts=recent_phrase_texts,
+            rng=rr,
+        ) or pick_non_repeating(p, "scold_reply", scold_lines, rng=rr)
         res.lines.append(f"Barin: {scold}")
         p.last_barin_line = scold
         scar_pre = bool(p.flags.get("scar_impatient"))
@@ -1288,10 +1545,32 @@ def process_turn(
                 res.lines.append(f"Barin: {line}")
             res.irreversible_fired = True
 
+        if recognition_followup_due_now and intent in ESCALATION_ELIGIBLE_INTENTS:
+            forced_escalation = select_phrase(
+                role_id,
+                "escalation",
+                prefer_tags=_derive_prefer_tags(role_id, "escalation", p, player_text_low),
+                avoid_texts=recent_phrase_texts,
+                rng=rr,
+            ) or pick_non_repeating(
+                p,
+                "post_recognition_escalation",
+                POST_RECOGNITION_ESCALATION_LINES,
+                rng=rr,
+            )
+            p.flags["recognition_followup_pending"] = False
+            p.flags["recognition_followup_done"] = True
+            res.lines.append(f"Barin: {forced_escalation}")
+        elif recognition_followup_due_now:
+            # One-turn window: consume pending follow-up even when intent is not escalation-eligible.
+            p.flags["recognition_followup_pending"] = False
+
         res.need_prompt_next = True
         res.brief_reply = True
         res.debug = {
             "npc_id": npc_id,
+            "last_player_text": player_text,
+            "seed": session.rng_seed,
             "trust": getattr(p, "trust", None),
             "interest": getattr(p, "interest", None),
             "visits": getattr(p, "visits", None),
@@ -1325,29 +1604,124 @@ def process_turn(
     if memory_intake(p, mind, turn_ctx, rng=rr):
         res.memory_added = True
 
+    # Guaranteed early recognition callback: fire once by turn 5 for non-low-effort turns.
+    forced_recognition_line: Optional[str] = None
+    turns_with_player = session.turn_index + 1
+    if (
+        turns_with_player >= 5
+        and not low
+        and not p.flags.get("recognition_fired", False)
+    ):
+        forced_recognition_line = select_phrase(
+            role_id,
+            "recognition",
+            prefer_tags=_derive_prefer_tags(role_id, "recognition", p, player_text_low),
+            avoid_texts=recent_phrase_texts,
+            rng=rr,
+        ) or pick_non_repeating(
+            p,
+            "forced_recognition",
+            RECOGNITION_CALLBACK_LINES,
+            rng=rr,
+        )
+        p.flags["recognition_fired"] = True
+        p.flags["recognition_followup_pending"] = True
+
+    post_recognition_escalation_line: Optional[str] = None
+    if recognition_followup_due_now and intent in ESCALATION_ELIGIBLE_INTENTS:
+        post_recognition_escalation_line = select_phrase(
+            role_id,
+            "escalation",
+            prefer_tags=_derive_prefer_tags(role_id, "escalation", p, player_text_low),
+            avoid_texts=recent_phrase_texts,
+            rng=rr,
+        ) or pick_non_repeating(
+            p,
+            "post_recognition_escalation",
+            POST_RECOGNITION_ESCALATION_LINES,
+            rng=rr,
+        )
+        p.flags["recognition_followup_pending"] = False
+        p.flags["recognition_followup_done"] = True
+    elif recognition_followup_due_now:
+        # One-turn window: consume pending follow-up even when intent is not escalation-eligible.
+        p.flags["recognition_followup_pending"] = False
+
     # Reply (current signature)
     brief = res.brief_reply or bool(res.lines)
-    reply = barin_reply(
-        mind,
-        p,
-        player_text,
-        player_text_low,
+    deterministic_base_reply = ""
+    if post_recognition_escalation_line is not None:
+        deterministic_base_reply = f"Barin: {post_recognition_escalation_line}"
+    elif forced_recognition_line is not None:
+        deterministic_base_reply = f"Barin: {forced_recognition_line}"
+    else:
+        deterministic_base_reply = barin_reply(
+            mind,
+            p,
+            player_text,
+            player_text_low,
+            intent=intent,
+            turn_ctx=turn_ctx,
+            brief=brief,
+            rng=rr,
+            turn_result=res,
+            role_id=role_id,
+            recent_phrases=recent_phrase_texts,
+        )
+    if deterministic_base_reply:
+        deterministic_base_reply = (
+            deterministic_base_reply
+            if str(deterministic_base_reply).startswith("Barin:")
+            else f"Barin: {deterministic_base_reply}"
+        )
+
+    topk = p.flags.get("_memory_topk", [])
+    selected_memory_snippets: list[str] = []
+    if isinstance(topk, list):
+        for item in topk[:3]:
+            if isinstance(item, dict) and item.get("fact"):
+                selected_memory_snippets.append(str(item["fact"]))
+
+    plan = TurnPlan(
+        player_id=p.player_id,
+        npc_id=npc_id,
+        role_id=role_id,
         intent=intent,
-        turn_ctx=turn_ctx,
-        brief=brief,
-        rng=rr,
-        turn_result=res,
+        seed=session.rng_seed,
+        session_id=session_id,
+        tone_profile=getattr(role_plugin, "tone_profile", {}) if role_plugin is not None else {},
+        domain_rules=getattr(role_plugin, "domain_rules", {}) if role_plugin is not None else {},
+        required_beats={
+            "forced_recognition": forced_recognition_line is not None,
+            "post_recognition_escalation": post_recognition_escalation_line is not None,
+            "low_effort": low,
+            "irreversible_fired": res.irreversible_fired,
+        },
+        selected_memory_snippets=selected_memory_snippets,
+        key_facts=[deterministic_base_reply] if deterministic_base_reply else [],
+        banned_phrases=list(banned_phrases or []),
+        max_lines=1,
     )
-    if reply:
+    active_realizer = text_realizer if text_realizer is not None else DeterministicRealizer()
+    realized = active_realizer.realize(plan)
+    realized_lines = [str(x) for x in (realized.lines or []) if str(x).strip()]
+    if not realized_lines and deterministic_base_reply:
+        realized_lines = [deterministic_base_reply]
+    for reply in realized_lines:
         res.lines.append(reply if str(reply).startswith("Barin:") else f"Barin: {reply}")
 
+    realizer_meta = dict(realized.meta or {})
     res.debug = {
         "npc_id": npc_id,
+        "last_player_text": player_text,
+        "seed": session.rng_seed,
         "trust": getattr(p, "trust", None),
         "interest": getattr(p, "interest", None),
         "visits": getattr(p, "visits", None),
         "last_intent": p.flags.get("last_intent"),
         "has_been_weighed": p.flags.get("has_been_weighed"),
+        "realizer_id": active_realizer.realizer_id,
+        "realizer_meta": realizer_meta,
     }
     return finalize_response()
 

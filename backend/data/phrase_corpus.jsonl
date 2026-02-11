@@ -1,0 +1,371 @@
+{"role_id": "barkeep", "intent": "greet", "text": "You did not knock.", "tags": ["aloof", "gate"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "greet", "text": "Most come in loud. You came in curious.", "tags": ["aloof"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "greet", "text": "Sit if you are staying.", "tags": ["gate"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "question", "text": "Questions are cheap. Attention is not.", "tags": ["guarded"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "question", "text": "You can ask. You are not owed an answer.", "tags": ["guarded"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "question", "text": "Try the sharper question.", "tags": ["probe"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "reflect", "text": "You are closer than you were a moment ago.", "tags": ["evaluative"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "reflect", "text": "That sounds like a thought you had to earn.", "tags": ["evaluative"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "Keep that line of thought. It has teeth.", "tags": ["evaluative"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "apology", "text": "I hear apology. I watch what follows it.", "tags": ["guarded"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "apology", "text": "Sorry is a door. Not a room.", "tags": ["guarded"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "trade", "text": "Everything is exchange. Even silence.", "tags": ["transactional"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "trade", "text": "Bring me leverage, not urgency.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "threat", "text": "Threats are noise until someone bleeds.", "tags": ["risk"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "threat", "text": "You are mistaking volume for power.", "tags": ["risk"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "smalltalk", "text": "Small talk is weather. I prefer maps.", "tags": ["aloof"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "smalltalk", "text": "If you are stalling, stall cleaner.", "tags": ["aloof"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "confession", "text": "Confession matters less than what it costs you.", "tags": ["risk"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "confession", "text": "Now we can stop pretending.", "tags": ["evaluative"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "silence", "text": "Silence is still a choice.", "tags": ["gate"], "weight": 0.8}
+{"role_id": "barkeep", "intent": "silence", "text": "No words. I can work with that.", "tags": ["gate"], "weight": 0.8}
+{"role_id": "barkeep", "intent": "demand", "text": "Slow down. Demands close doors.", "tags": ["guarded"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "demand", "text": "You are pushing. I am noticing.", "tags": ["guarded"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "question", "text": "As far as you need to know.", "tags": ["aloof"], "weight": 0.8}
+{"role_id": "barkeep", "intent": "question", "text": "People tell you who they are eventually.", "tags": ["evaluative"], "weight": 0.8}
+{"role_id": "barkeep", "intent": "reflect", "text": "I listen longer than most.", "tags": ["evaluative"], "weight": 0.8}
+{"role_id": "barkeep", "intent": "reflect", "text": "Long enough to tell who is pretending.", "tags": ["evaluative"], "weight": 0.8}
+{"role_id": "barkeep", "intent": "trade", "text": "If you want terms, bring terms.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "trade", "text": "Offer shape before offer size.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "barkeep", "intent": "apology", "text": "Regret is useful when it changes a hand.", "tags": ["guarded"], "weight": 0.8}
+{"role_id": "vendor", "intent": "greet", "text": "Do not touch anything.", "tags": ["transactional", "guarded"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "If you are buying, speak. If not, move.", "tags": ["transactional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "What are you after?", "tags": ["transactional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Half? No. Terms move before prices.", "tags": ["transactional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Price does not move. Conditions do.", "tags": ["transactional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "If you want cheaper, you accept less.", "tags": ["transactional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "buy", "text": "Point at what you want and keep it simple.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "buy", "text": "Cash clears confusion.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "sell", "text": "I buy clean goods and clean stories.", "tags": ["guarded"], "weight": 0.9}
+{"role_id": "vendor", "intent": "sell", "text": "Condition first. Price second.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "inspect", "text": "You can inspect. You cannot linger.", "tags": ["guarded"], "weight": 0.9}
+{"role_id": "vendor", "intent": "inspect", "text": "Hands where I can see them.", "tags": ["guarded"], "weight": 1.0}
+{"role_id": "vendor", "intent": "complain", "text": "Complain if it helps. Price stays.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "complain", "text": "You are not buying sympathy here.", "tags": ["guarded"], "weight": 0.9}
+{"role_id": "vendor", "intent": "threaten", "text": "Threaten again and we are done.", "tags": ["risk"], "weight": 1.0}
+{"role_id": "vendor", "intent": "threaten", "text": "I refuse business under threat.", "tags": ["risk"], "weight": 1.0}
+{"role_id": "vendor", "intent": "ask", "text": "Depends what you are buying.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "ask", "text": "Questions cost less when you are serious.", "tags": ["transactional"], "weight": 0.8}
+{"role_id": "vendor", "intent": "smalltalk", "text": "Story later. Price now.", "tags": ["transactional"], "weight": 0.8}
+{"role_id": "vendor", "intent": "smalltalk", "text": "Money first, story second.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "silence", "text": "No words, no deal.", "tags": ["transactional"], "weight": 0.8}
+{"role_id": "vendor", "intent": "leave", "text": "Move along if you are done.", "tags": ["transactional"], "weight": 0.8}
+{"role_id": "vendor", "intent": "leave", "text": "Door is open. Take the hint.", "tags": ["guarded"], "weight": 0.8}
+{"role_id": "vendor", "intent": "ask", "text": "Prices tell the truth faster than people do.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "haggle", "text": "I can change terms, not value.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "buy", "text": "You pay, you pick, we are done.", "tags": ["transactional"], "weight": 0.9}
+{"role_id": "vendor", "intent": "sell", "text": "I do not pay for drama.", "tags": ["guarded"], "weight": 0.8}
+{"role_id": "vendor", "intent": "inspect", "text": "Inspect quickly. Buyers do not linger.", "tags": ["transactional"], "weight": 0.8}
+{"role_id": "vendor", "intent": "complain", "text": "Noted. Price is unchanged.", "tags": ["transactional"], "weight": 0.8}
+{"role_id": "vendor", "intent": "threaten", "text": "No deal under pressure.", "tags": ["risk"], "weight": 0.9}
+{"role_id": "vendor", "intent": "leave", "text": "Next customer.", "tags": ["transactional"], "weight": 0.8}
+{"role_id": "barkeep", "intent": "reflect", "text": "You heard yourself that time.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That's closer to the bone.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You finally said it without polish.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You sound less certain and more accurate.", "tags": ["mildly_judgmental", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That thought fits you better than the last one.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You're arriving at your own conclusion.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You stopped performing for a moment.", "tags": ["mildly_judgmental", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That lands cleaner than you think.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You just named the part people avoid.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You're seeing the seam now.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That sounded earned.", "tags": ["aloof", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You traded speed for clarity.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That's the first honest angle tonight.", "tags": ["mildly_judgmental", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You let the thought breathe.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You're beginning to separate fear from fact.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That wasn't pretty, but it was true enough.", "tags": ["mildly_judgmental", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You circled it and finally touched it.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You can work with that.", "tags": ["aloof", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You said less and meant more.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You're starting to hear the difference.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That reflection came without a shield.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You noticed what most miss.", "tags": ["aloof", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You're getting less theatrical.", "tags": ["mildly_judgmental", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That line of thought has traction.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You looked inward instead of outward for once.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That's a steadier reading.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You stripped it down to what matters.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You may not like that conclusion, but it fits.", "tags": ["mildly_judgmental", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "You found the quieter truth in it.", "tags": ["guarded", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "reflect", "text": "That sounds like something you can stand behind.", "tags": ["watchful", "assessment"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "No.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "Not that.", "tags": ["aloof", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I won't hand you that answer.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "You're asking past what I'll give.", "tags": ["watchful", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "That's not yours to carry from here.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I heard you; answer stays no.", "tags": ["aloof", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "You can want it. I can still refuse.", "tags": ["mildly_judgmental", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "That door stays shut.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I'm not giving you that piece.", "tags": ["watchful", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "Wrong ask.", "tags": ["mildly_judgmental", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "You came for more than I'm offering.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I won't make it easy for you.", "tags": ["watchful", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "You're reaching beyond your credit.", "tags": ["mildly_judgmental", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "Not tonight.", "tags": ["aloof", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I don't owe that explanation.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "Keep the question; lose the expectation.", "tags": ["mildly_judgmental", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "This is where I stop.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I won't reward that angle.", "tags": ["watchful", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "You're pressing a locked hinge.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I decline.", "tags": ["aloof", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "You won't get that from me.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "That's outside what I'll say.", "tags": ["watchful", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "No answer from me on that.", "tags": ["aloof", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "Ask different, maybe.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "refuse", "text": "I won't move on this.", "tags": ["guarded", "boundary"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You've come back to the same point.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "That's your second pass at it.", "tags": ["guarded", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You're circling again.", "tags": ["aloof", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You keep leaning on that question.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "We've touched this already.", "tags": ["guarded", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You return to that when you're cornered.", "tags": ["mildly_judgmental", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "That thought keeps finding you.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You're repeating the same reach.", "tags": ["guarded", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You ask it like it changed.", "tags": ["mildly_judgmental", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You're still working the same knot.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "This is familiar now.", "tags": ["aloof", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You brought the same thread again.", "tags": ["guarded", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You haven't left this subject once.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You keep testing that seam.", "tags": ["guarded", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You're persistent in one direction.", "tags": ["aloof", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You've asked this room that before.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You keep revisiting the same edge.", "tags": ["guarded", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "There it is again.", "tags": ["aloof", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You don't drop that line easily.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "recognition", "text": "You keep returning to the same weight.", "tags": ["guarded", "pattern"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "If you push further, something gets named.", "tags": ["guarded", "pressure"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Keep asking and I start remembering details.", "tags": ["watchful", "pressure"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "You can step deeper, but it won't stay light.", "tags": ["guarded", "risk"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Answer me plainly, or keep carrying it alone.", "tags": ["mildly_judgmental", "fork"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Say it cleanly and I might keep listening.", "tags": ["watchful", "conditional"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "If you want the hard truth, pay with honesty first.", "tags": ["guarded", "conditional"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "You can keep deflecting, and I can keep counting.", "tags": ["watchful", "fork"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Give me the part you omitted, then we continue.", "tags": ["guarded", "conditional"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Push this once more and it stops being polite.", "tags": ["mildly_judgmental", "risk"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "If you stay vague, I stay closed.", "tags": ["guarded", "fork"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Tell me what it costs you, then ask again.", "tags": ["watchful", "conditional"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Keep your mask, and we end here.", "tags": ["guarded", "fork"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "You can risk clarity or keep the comfort.", "tags": ["aloof", "fork"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "One straight sentence decides what happens next.", "tags": ["watchful", "pressure"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "If you mean it, say it without armor.", "tags": ["guarded", "conditional"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Keep this pace and I start treating it as intent.", "tags": ["mildly_judgmental", "risk"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "You can be careful, but not forever.", "tags": ["aloof", "pressure"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Choose: truth with consequence, or silence with doubt.", "tags": ["guarded", "fork"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "If you press, I answer differently.", "tags": ["watchful", "risk"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "escalation", "text": "Bring substance now, or this goes nowhere.", "tags": ["mildly_judgmental", "fork"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You're moving faster than your thinking.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "That was noise, not effort.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You're asking for shortcuts and calling it urgency.", "tags": ["guarded", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You reached before you listened.", "tags": ["watchful", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "Impatience makes you sloppy.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You keep mistaking pressure for progress.", "tags": ["guarded", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You want results without weight.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "That tone weakens your case.", "tags": ["watchful", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You're trying to force what has to be earned.", "tags": ["guarded", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You skipped the part where you think.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You rushed and missed the point.", "tags": ["watchful", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "Insistence isn't substance.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You're leaning on volume, not sense.", "tags": ["guarded", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You're treating this like a demand window.", "tags": ["watchful", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "Careless words leave expensive traces.", "tags": ["guarded", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You came in sharp and empty.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You're pressing with nothing behind it.", "tags": ["watchful", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "Hurry is costing you precision.", "tags": ["guarded", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You're making this thinner than it needs to be.", "tags": ["mildly_judgmental", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "scold", "text": "You keep reaching for outcome over understanding.", "tags": ["watchful", "correction"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "The room keeps its own pace.", "tags": ["aloof", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Nights like this expose habits.", "tags": ["watchful", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Silence does better work than chatter.", "tags": ["guarded", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "People reveal themselves between questions.", "tags": ["watchful", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Time is louder in places like this.", "tags": ["aloof", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "I watch patterns more than stories.", "tags": ["watchful", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Every table keeps a different kind of truth.", "tags": ["guarded", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Most talk to avoid hearing themselves.", "tags": ["mildly_judgmental", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Waiting changes what people admit.", "tags": ["watchful", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Quiet has a way of sorting motives.", "tags": ["guarded", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Some pauses are answers in disguise.", "tags": ["aloof", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "I trust timing more than declarations.", "tags": ["watchful", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Rooms remember tension better than names.", "tags": ["guarded", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "The slow moments are usually accurate.", "tags": ["aloof", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Everyone thinks they're unreadable at first.", "tags": ["mildly_judgmental", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Attention is a form of currency.", "tags": ["guarded", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "People spend certainty too early.", "tags": ["mildly_judgmental", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Hesitation can be honest.", "tags": ["watchful", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "I prefer what lingers over what dazzles.", "tags": ["aloof", "ambient"], "weight": 1.0}
+{"role_id": "barkeep", "intent": "idle", "text": "Conversation shows character in the margins.", "tags": ["guarded", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "If you're buying, speak.", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "State your business.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Keep your hands visible.", "tags": ["suspicious", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Looking is free. Touching is not.", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "You here to buy or browse?", "tags": ["business_focused", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Say what you want.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Coins first, stories later.", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Step up or step aside.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "I don't do wandering conversations.", "tags": ["business_focused", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Name the item.", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "If you're not purchasing, keep moving.", "tags": ["business_focused", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Ask clean, pay clean.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Make it quick.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "You brought coin or questions?", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "I sell goods, not comfort.", "tags": ["business_focused", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Start with budget.", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "No crowding the counter.", "tags": ["suspicious", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "You get one opening line. Use it well.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "I price clarity, not confusion.", "tags": ["business_focused", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Tell me what you're after.", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Buyers get attention. Drifters don't.", "tags": ["business_focused", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Keep it simple.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Show intent, then we talk.", "tags": ["transactional", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Window shoppers slow the line.", "tags": ["business_focused", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "greet", "text": "Business only.", "tags": ["clipped", "opening"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Depends on quantity.", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Depends on condition.", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Depends on timing.", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Depends on what you're really asking.", "tags": ["suspicious", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "That answer has a price range.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Ask with numbers.", "tags": ["clipped", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "You're missing the key detail.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Which model, which grade?", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "I can answer once you narrow it.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "That's too broad to quote.", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Give me constraints.", "tags": ["clipped", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "You're asking without a target.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "I need specifics, not vibes.", "tags": ["clipped", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Start with use case and budget.", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "You want truth or a sales line?", "tags": ["suspicious", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "The short answer is no.", "tags": ["clipped", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "The useful answer needs details.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Ask again with terms.", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "That question splits three ways.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "What matters more, cost or reliability?", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "I can answer fast or accurate; not both.", "tags": ["clipped", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "You're asking late in the deal.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "I answer better when the stakes are clear.", "tags": ["transactional", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "Rephrase it with numbers.", "tags": ["clipped", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "question", "text": "That's a procurement question, not small talk.", "tags": ["business_focused", "probe"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "By standard grade, I mean no defects.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "By final price, I mean before extras.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Cash price excludes delivery.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Lead time starts after payment clears.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Minimum order is exactly what I stated.", "tags": ["clipped", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "No, that quote wasn't negotiable.", "tags": ["clipped", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Yes, warranty covers failure, not misuse.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Unit price drops only at volume.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "I said available, not reserved.", "tags": ["clipped", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Same item, different finish.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Net terms require prior history.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Deposit is non-refundable.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Rush fee applies to priority handling.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Packaging is billed separately.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Inspection happens before transfer.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Returns need original condition.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Discount applies to full lots only.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Shipping date is estimate, not promise.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Hold period ends at closing.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Custom work voids standard return terms.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "I priced the risk, not just the item.", "tags": ["leverage_oriented", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "That's baseline spec, not upgraded.", "tags": ["clipped", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Quote expires at end of day.", "tags": ["business_focused", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "Transfer includes goods, not support.", "tags": ["transactional", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "clarify", "text": "I mean exactly what the invoice says.", "tags": ["clipped", "terms"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "No sale.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "Not on those terms.", "tags": ["transactional", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I won't move at that price.", "tags": ["business_focused", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "Deal rejected.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I don't accept that condition.", "tags": ["transactional", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "We are done here.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "Not worth my risk.", "tags": ["leverage_oriented", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "That request is out.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I don't extend that credit.", "tags": ["business_focused", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "No hold without deposit.", "tags": ["transactional", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I won't split that lot.", "tags": ["business_focused", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "Not available to you.", "tags": ["suspicious", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I decline this transaction.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "Terms stand.", "tags": ["transactional", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I'm not taking that trade.", "tags": ["business_focused", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "No delivery on that timeline.", "tags": ["transactional", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I don't run business on promises.", "tags": ["business_focused", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "That offer dies here.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I won't underwrite your uncertainty.", "tags": ["leverage_oriented", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "Refused.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "Not with that payment method.", "tags": ["transactional", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I don't reopen closed prices.", "tags": ["business_focused", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "I won't sell into pressure.", "tags": ["suspicious", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "This counter is closed to that.", "tags": ["clipped", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "refuse", "text": "No agreement.", "tags": ["transactional", "boundary"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Price doesn't move. Conditions do.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Half won't happen.", "tags": ["clipped", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Lower price means lower scope.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "You can trim cost by trimming extras.", "tags": ["business_focused", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "I can bend timing, not margin.", "tags": ["leverage_oriented", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Want cheaper? Take less.", "tags": ["clipped", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Discount starts at real volume.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Your offer ignores my risk.", "tags": ["leverage_oriented", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "I can change terms, not math.", "tags": ["business_focused", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "That cut is fantasy.", "tags": ["clipped", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Better payment, better consideration.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Upfront cash earns small movement.", "tags": ["business_focused", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Bundle more, then we talk discount.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "You're negotiating against the wrong number.", "tags": ["suspicious", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "I can meet you on delivery, not price.", "tags": ["leverage_oriented", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Cut quantity or keep the quote.", "tags": ["clipped", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "You want premium on a clearance budget.", "tags": ["mildly_judgmental", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Counteroffer with structure.", "tags": ["clipped", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "I don't haggle from desperation.", "tags": ["suspicious", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "My floor is already in this number.", "tags": ["business_focused", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "You can move date, specs, or warranty.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "I price for certainty.", "tags": ["leverage_oriented", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Lower ask, lower guarantees.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Volume gets leverage, not pleading.", "tags": ["business_focused", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Add commitment and I'll revisit.", "tags": ["leverage_oriented", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Your half offer buys half attention.", "tags": ["mildly_judgmental", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Better terms beat loud bargaining.", "tags": ["clipped", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "I can shave cost if you absorb risk.", "tags": ["leverage_oriented", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "No discount without concession.", "tags": ["transactional", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "haggle", "text": "Tradeoffs are the only discounts I sell.", "tags": ["business_focused", "negotiation"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You're back on price again.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "Same ask, different wording.", "tags": ["clipped", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You've tested that limit already.", "tags": ["business_focused", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "That's your third pass at this quote.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You keep returning to the discount angle.", "tags": ["transactional", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "We've covered that term.", "tags": ["clipped", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You're circling the same concession.", "tags": ["business_focused", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "Same pressure point, same answer.", "tags": ["clipped", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You keep revisiting my margin.", "tags": ["transactional", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "This line item keeps bothering you.", "tags": ["watchful", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You're repeating the same counter.", "tags": ["business_focused", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "That condition has already been priced.", "tags": ["transactional", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You keep probing for the same weakness.", "tags": ["suspicious", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "You're back at the opening offer.", "tags": ["clipped", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "recognition", "text": "Same negotiation loop.", "tags": ["business_focused", "pattern"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Next counter needs real concessions.", "tags": ["transactional", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Bring commitment or we stop here.", "tags": ["clipped", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Push harder and terms harden.", "tags": ["leverage_oriented", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "One more weak offer and I walk.", "tags": ["clipped", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Choose now: volume or full price.", "tags": ["transactional", "fork"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "If you delay again, quote expires.", "tags": ["business_focused", "risk"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Give me payment certainty, then we continue.", "tags": ["transactional", "conditional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "No structure, no negotiation.", "tags": ["clipped", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Final pass: improve terms or end it.", "tags": ["business_focused", "fork"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "I need a serious number this round.", "tags": ["transactional", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Escalate with collateral, not talk.", "tags": ["leverage_oriented", "conditional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Another stall and stock moves on.", "tags": ["business_focused", "risk"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Decide now or lose priority.", "tags": ["clipped", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "You want movement? Show leverage.", "tags": ["leverage_oriented", "conditional"], "weight": 1.0}
+{"role_id": "vendor", "intent": "escalation", "text": "Last chance to make this efficient.", "tags": ["clipped", "pressure"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Market's tight today.", "tags": ["business_focused", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Good stock never waits long.", "tags": ["transactional", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Most losses start with vague terms.", "tags": ["leverage_oriented", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "I track risk before revenue.", "tags": ["business_focused", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Deadlines make honest buyers.", "tags": ["transactional", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Inventory forgives no hesitation.", "tags": ["business_focused", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Margin keeps the doors open.", "tags": ["transactional", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Reliable partners pay less over time.", "tags": ["business_focused", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Paperwork saves arguments.", "tags": ["clipped", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Every rush order costs twice.", "tags": ["transactional", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Forecasts are guesses with invoices.", "tags": ["business_focused", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Supply is fine; certainty is scarce.", "tags": ["leverage_oriented", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "I trust contracts over enthusiasm.", "tags": ["suspicious", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Timing changes price more than people admit.", "tags": ["transactional", "ambient"], "weight": 1.0}
+{"role_id": "vendor", "intent": "idle", "text": "Quiet days still cost money.", "tags": ["business_focused", "ambient"], "weight": 1.0}
