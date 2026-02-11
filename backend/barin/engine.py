@@ -14,6 +14,7 @@ from .phrase_bank import select_phrase
 from .realizer_contract import TurnPlan, TextRealizer
 from .realizers import DeterministicRealizer, ParaphraseRealizer, LLMRealizer, RetrievalRealizer
 from .role_contract import RolePlugin
+from .rumor_distortion import choose_distortion_tier, distort_rumor_text
 from .schema import BarinMind, PlayerModel, MemoryEvent
 from .state_store import load_mind, save_mind
 from datetime import datetime, timezone
@@ -1157,6 +1158,15 @@ def barin_reply(
     rr = rng if rng is not None else random
 
     def out(reply: str, branch_type: str = "") -> str:
+        if branch_type in {"rumor", "memory_hint"}:
+            conf = 0.25 if branch_type == "rumor" else 0.65
+            mem_layer = "myth" if branch_type == "rumor" else "long"
+            tier = choose_distortion_tier(
+                confidence=conf,
+                memory_layer=mem_layer,
+                role_id=role_id,
+            )
+            reply = distort_rumor_text(reply, tier=tier, confidence=conf, rng=rr)
         if FEATURE_MISDIRECTION:
             # Apply misdirection only to substantive branches to avoid awkward brief filler cadence.
             if len(reply) > 40 or branch_type in {
