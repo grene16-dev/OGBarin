@@ -101,7 +101,7 @@ class VendorRole(RolePlugin):
             and player_text_low in {"", "hi", "hello", "hey", "hello there", "hello there traveler"}
         )
         if is_greeting_like:
-            barkeepish = any(
+            has_barkeep_signature = any(
                 self._strip_prefix(line) in {
                     "You didn't knock.",
                     "Sit if you're staying.",
@@ -109,7 +109,7 @@ class VendorRole(RolePlugin):
                 }
                 for line in skinned
             )
-            if not barkeepish and skinned:
+            if not has_barkeep_signature and skinned:
                 response.lines = skinned
                 if isinstance(debug, dict):
                     debug["role_id"] = self.role_id
@@ -167,17 +167,17 @@ class VendorRole(RolePlugin):
             and any(k in player_text_low for k in CLARIFY_KEYWORDS)
         )
         if is_clarify_like:
-            clar = select_phrase(
+            clarify_text = select_phrase(
                 "vendor",
                 "clarify",
                 prefer_tags=["business_focused", "transactional"],
                 rng=rr,
             )
-            if clar:
+            if clarify_text:
                 if skinned:
-                    skinned[0] = self._with_vendor_prefix(clar)
+                    skinned[0] = self._with_vendor_prefix(clarify_text)
                 else:
-                    skinned = [self._with_vendor_prefix(clar)]
+                    skinned = [self._with_vendor_prefix(clarify_text)]
 
         response.lines = skinned
         if isinstance(debug, dict):
