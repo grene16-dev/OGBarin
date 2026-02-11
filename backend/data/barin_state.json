@@ -1,0 +1,1287 @@
+{
+  "version": "barin_mind_v2",
+  "created_at": "2026-02-10T12:35:08.904816+00:00",
+  "updated_at": "2026-02-10T16:46:28.204234+00:00",
+  "persona": {
+    "baseline": "aloof",
+    "traits": "observant, selective, biased, guarded, socially intelligent",
+    "fear": "irrelevance"
+  },
+  "mood": {
+    "guarded": 0.6,
+    "curious": 0.4,
+    "irritated": 0.2
+  },
+  "players": {
+    "john": {
+      "player_id": "john",
+      "first_seen_at": "2026-02-10T12:35:08.905783+00:00",
+      "last_seen_at": "2026-02-10T15:18:01.001693+00:00",
+      "visits": 14,
+      "flags": {
+        "last_intent": "smalltalk",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:27:45.558404+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T14:28:18.115340+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T14:28:28.362429+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T14:28:59.438324+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T14:29:04.940883+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T14:34:18.753922+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:34:41.085754+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:34:50.066189+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:35:14.573038+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:35:19.467716+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T15:15:02.527693+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:15:39.715725+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:16:06.003013+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:16:29.726447+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:16:58.875588+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:18:06.455089+00:00",
+            "intent": "smalltalk"
+          }
+        ],
+        "last_line_key": "default_reply"
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.32000000000000006,
+      "reputation_cache": "noted",
+      "short": [],
+      "medium": [
+        {
+          "id": "7c13a6ee-d815-4092-8492-2be2815aeb93",
+          "layer": "medium",
+          "created_at": "2026-02-10T15:18:07.050940+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "i remember something",
+          "world_truth": "Player said: i remember something",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "player_claim",
+          "influence": 0.35,
+          "emotion": 0.25,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        },
+        {
+          "id": "8e28b9a9-ad68-4281-b351-31d7fcbd07d8",
+          "layer": "medium",
+          "created_at": "2026-02-10T12:39:11.832362+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "",
+          "world_truth": "",
+          "barin_belief": "",
+          "source": "barin_belief",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        },
+        {
+          "id": "b3c7921c-86d4-44b7-be6e-6e91768c4601",
+          "layer": "medium",
+          "created_at": "2026-02-10T12:44:29.924276+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "",
+          "world_truth": "",
+          "barin_belief": "",
+          "source": "barin_belief",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "smoke_user": {
+      "player_id": "smoke_user",
+      "first_seen_at": "2026-02-10T13:57:26.256540+00:00",
+      "last_seen_at": "2026-02-10T13:57:39.876467+00:00",
+      "visits": 3,
+      "flags": {
+        "soft_win_seen_visit": 2
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "smoke_intent": {
+      "player_id": "smoke_intent",
+      "first_seen_at": "2026-02-10T14:03:07.637967+00:00",
+      "last_seen_at": "2026-02-10T14:03:07.637970+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "demand",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:03:07.637990+00:00",
+            "intent": "demand"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "aa65468b-d6de-4c21-aaf1-93d8a6458b80",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:03:08.050898+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "",
+          "world_truth": "",
+          "barin_belief": "",
+          "source": "barin_belief",
+          "influence": 0.35,
+          "emotion": 0.25,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "smoke_final": {
+      "player_id": "smoke_final",
+      "first_seen_at": "2026-02-10T14:03:27.714225+00:00",
+      "last_seen_at": "2026-02-10T14:03:27.714228+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "demand",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:03:27.714246+00:00",
+            "intent": "demand"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "resmoke_user": {
+      "player_id": "resmoke_user",
+      "first_seen_at": "2026-02-10T14:09:43.749167+00:00",
+      "last_seen_at": "2026-02-10T14:09:43.749171+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "demand",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:09:43.749189+00:00",
+            "intent": "demand"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "524aa480-9a8f-4188-8791-c5bf83ed9c41",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:09:44.277488+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "tell me now",
+          "world_truth": "Player said \"tell me now\".",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "player_claim",
+          "influence": 0.35,
+          "emotion": 0.25,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "opt_patch_user": {
+      "player_id": "opt_patch_user",
+      "first_seen_at": "2026-02-10T14:15:46.920022+00:00",
+      "last_seen_at": "2026-02-10T14:15:46.920025+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "confession",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:15:46.920046+00:00",
+            "intent": "confession"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "e9b7a95e-773c-402b-bf78-ccc577a3fdb6",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:15:47.320244+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "i swear this is a secret",
+          "world_truth": "Player said: i swear this is a secret",
+          "barin_belief": "Player said something that felt risky.",
+          "source": "player_claim",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "gpt52_resmoke": {
+      "player_id": "gpt52_resmoke",
+      "first_seen_at": "2026-02-10T14:16:24.118470+00:00",
+      "last_seen_at": "2026-02-10T14:16:24.118473+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "confession",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:16:24.118495+00:00",
+            "intent": "confession"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.06,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "09a9d62b-6635-4046-be96-56dabdc3a465",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:16:24.711858+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "please keep this secret",
+          "world_truth": "Player said: please keep this secret",
+          "barin_belief": "Player said something that felt risky.",
+          "source": "player_claim",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "variant_user": {
+      "player_id": "variant_user",
+      "first_seen_at": "2026-02-10T14:22:10.462165+00:00",
+      "last_seen_at": "2026-02-10T14:22:10.462168+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:22:10.462189+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:22:10.968404+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "report_user": {
+      "player_id": "report_user",
+      "first_seen_at": "2026-02-10T14:23:43.137462+00:00",
+      "last_seen_at": "2026-02-10T14:23:43.137466+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:23:43.137488+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:23:43.639943+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "3c2312f9-1fb4-4752-ad7a-3363b9e9dfc4",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:23:44.133194+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "what is this",
+          "world_truth": "Player said: what is this",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "player_claim",
+          "influence": 0.35,
+          "emotion": 0.25,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "polite_user": {
+      "player_id": "polite_user",
+      "first_seen_at": "2026-02-10T14:31:34.043247+00:00",
+      "last_seen_at": "2026-02-10T14:31:34.043250+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "demand",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:31:34.043275+00:00",
+            "intent": "demand"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.020000000000000004,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [
+        {
+          "id": "3e6e0932-7432-4e9d-bc4d-0a6eb8893278",
+          "layer": "myth",
+          "created_at": "2026-02-10T14:31:34.504921+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "please answer me",
+          "world_truth": "Player said: please answer me",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "rumor",
+          "influence": 0.55,
+          "emotion": 0.55,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "highest_item_tier": 0
+    },
+    "memhint_fix_user": {
+      "player_id": "memhint_fix_user",
+      "first_seen_at": "2026-02-10T14:31:57.301878+00:00",
+      "last_seen_at": "2026-02-10T14:31:57.301882+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "demand",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:31:57.301913+00:00",
+            "intent": "confession"
+          },
+          {
+            "at": "2026-02-10T14:31:57.847123+00:00",
+            "intent": "demand"
+          }
+        ]
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.020000000000000004,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "912a2b60-7bdc-4b07-ae37-46f6d802933a",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:31:57.847052+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "i swear this secret matters",
+          "world_truth": "Player said: i swear this secret matters",
+          "barin_belief": "Player said something that felt risky.",
+          "source": "player_claim",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        },
+        {
+          "id": "ca45b78f-d46e-4081-9f2d-d1eb8d53c5b8",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:31:58.408448+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "please answer me",
+          "world_truth": "Player said: please answer me",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "player_claim",
+          "influence": 0.35,
+          "emotion": 0.25,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "patch_user": {
+      "player_id": "patch_user",
+      "first_seen_at": "2026-02-10T14:38:37.777738+00:00",
+      "last_seen_at": "2026-02-10T14:38:37.777742+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "demand",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:38:37.777771+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:38:38.327349+00:00",
+            "intent": "demand"
+          }
+        ],
+        "last_line_key": "demand_reply"
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "decay_test": {
+      "player_id": "decay_test",
+      "first_seen_at": "2026-02-10T14:44:04.325492+00:00",
+      "last_seen_at": "2026-02-10T14:44:06.629287+00:00",
+      "visits": 5,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:44:04.325522+00:00",
+            "intent": "confession"
+          },
+          {
+            "at": "2026-02-10T14:44:04.866958+00:00",
+            "intent": "apology"
+          },
+          {
+            "at": "2026-02-10T14:44:05.471931+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T14:44:06.106074+00:00",
+            "intent": "confession"
+          },
+          {
+            "at": "2026-02-10T14:44:06.629316+00:00",
+            "intent": "question"
+          }
+        ],
+        "last_line_key": "memory_hint_reply",
+        "soft_win_seen_visit": 2
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.06,
+      "reputation_cache": "spoken_of",
+      "short": [],
+      "medium": [
+        {
+          "id": "97f1ad42-e5cd-4a9a-997f-2c1c5a2dd350",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:44:04.805461+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "please keep this secret",
+          "world_truth": "Player said: please keep this secret",
+          "barin_belief": "Player said something that felt risky.",
+          "source": "player_claim",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        },
+        {
+          "id": "6e6146ae-effe-4e3c-b9d5-ac2b989de92f",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:44:05.408110+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "i regret what i did",
+          "world_truth": "Player said: i regret what i did",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "player_claim",
+          "influence": 0.45,
+          "emotion": 0.5,
+          "tags": [
+            "emotion"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        },
+        {
+          "id": "094141e4-b567-4a12-ada9-e7720212a484",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:44:06.565946+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "i swear this promise matters",
+          "world_truth": "Player said: i swear this promise matters",
+          "barin_belief": "Player said something that felt risky.",
+          "source": "player_claim",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [
+        {
+          "id": "5ecda3db-6e73-45b6-89fd-371b2003acb8",
+          "layer": "myth",
+          "created_at": "2026-02-10T14:44:06.038283+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "tell me know",
+          "world_truth": "Player said: tell me know",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "rumor",
+          "influence": 0.8157320045300146,
+          "emotion": 0.55,
+          "tags": [],
+          "distorted": true,
+          "distortion_note": "Myth-layer distortion: exaggerated and simplified."
+        },
+        {
+          "id": "4030dbb3-e7f1-4db1-8603-787314469e5d",
+          "layer": "myth",
+          "created_at": "2026-02-10T14:44:06.566034+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "please keep this secret",
+          "world_truth": "Player said: please keep this secret",
+          "barin_belief": "Player said something that felt risky.",
+          "source": "rumor",
+          "influence": 0.65,
+          "emotion": 0.4,
+          "tags": [
+            "rumor",
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "highest_item_tier": 0
+    },
+    "cooldown_user": {
+      "player_id": "cooldown_user",
+      "first_seen_at": "2026-02-10T14:46:04.716524+00:00",
+      "last_seen_at": "2026-02-10T14:46:04.716528+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T14:46:04.716555+00:00",
+            "intent": "confession"
+          },
+          {
+            "at": "2026-02-10T14:46:05.155810+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T14:46:05.671465+00:00",
+            "intent": "question"
+          }
+        ],
+        "last_line_key": "default_reply"
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "76bbdb09-9bfd-4e1d-87c2-c306b1f7fca1",
+          "layer": "medium",
+          "created_at": "2026-02-10T14:46:05.155719+00:00",
+          "fact": "Player said something that felt risky.",
+          "player_claim": "i swear this is a secret",
+          "world_truth": "Player said: i swear this is a secret",
+          "barin_belief": "Player said something that felt risky.",
+          "source": "player_claim",
+          "influence": 0.5,
+          "emotion": 0.25,
+          "tags": [
+            "risk"
+          ],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "jjohn": {
+      "player_id": "jjohn",
+      "first_seen_at": "2026-02-10T15:17:30.295456+00:00",
+      "last_seen_at": "2026-02-10T15:17:30.295498+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "smalltalk",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:17:40.624742+00:00",
+            "intent": "smalltalk"
+          }
+        ],
+        "last_line_key": "default_reply"
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "dropin_user": {
+      "player_id": "dropin_user",
+      "first_seen_at": "2026-02-10T15:29:40.502549+00:00",
+      "last_seen_at": "2026-02-10T15:29:40.502553+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:29:40.502640+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T15:29:40.502673+00:00",
+            "intent": "question"
+          }
+        ],
+        "last_line_key": "default_reply"
+      },
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "persist_state_user": {
+      "player_id": "persist_state_user",
+      "first_seen_at": "2026-02-10T15:31:30.317220+00:00",
+      "last_seen_at": "2026-02-10T15:31:30.317224+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:31:30.317314+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 0,
+      "last_barin_line": "Careful. People who rush me usually don't last.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "gpt52_review_user": {
+      "player_id": "gpt52_review_user",
+      "first_seen_at": "2026-02-10T15:31:59.058414+00:00",
+      "last_seen_at": "2026-02-10T15:31:59.058417+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:31:59.058491+00:00",
+            "intent": "question"
+          }
+        ],
+        "last_line_key": "default_reply"
+      },
+      "interest": 2,
+      "last_barin_line": "Go on. You're doing better than most.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "irrev_user": {
+      "player_id": "irrev_user",
+      "first_seen_at": "2026-02-10T15:38:25.505958+00:00",
+      "last_seen_at": "2026-02-10T15:38:25.505963+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:38:25.506045+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:38:25.506098+00:00",
+            "intent": "question"
+          }
+        ],
+        "last_line_key": "default_reply"
+      },
+      "interest": 3,
+      "last_barin_line": "Fine. You have my attention-for the moment.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [
+        {
+          "id": "2ea2e61a-50d8-4532-8c4b-1495e3b101b1",
+          "layer": "myth",
+          "created_at": "2026-02-10T15:38:25.506134+00:00",
+          "fact": "A name like yours traveled faster than you did. Henteresting.",
+          "player_claim": "",
+          "world_truth": "Barin voiced a rumor seed: A name like yours traveled faster than you did. Interesting.",
+          "barin_belief": "A name like yours traveled faster than you did. Henteresting.",
+          "source": "rumor",
+          "influence": 0.461450087424813,
+          "emotion": 0.2,
+          "tags": [
+            "rumor_seed",
+            "barin_self",
+            "confidence_0_25"
+          ],
+          "distorted": true,
+          "distortion_note": "Myth-layer distortion: exaggerated and simplified."
+        }
+      ],
+      "highest_item_tier": 0
+    },
+    "inertia_user": {
+      "player_id": "inertia_user",
+      "first_seen_at": "2026-02-10T15:39:13.507837+00:00",
+      "last_seen_at": "2026-02-10T15:39:13.507840+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:39:13.507932+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:39:13.507999+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T15:39:13.508023+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 0,
+      "last_barin_line": "Ask, but don't waste words.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "1d9f2bba-49d5-48ef-b0c4-1d25d2334548",
+          "layer": "medium",
+          "created_at": "2026-02-10T15:39:13.507967+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "why?",
+          "world_truth": "Player said: why?",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "player_claim",
+          "influence": 0.35,
+          "emotion": 0.25,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "noise_policy_user": {
+      "player_id": "noise_policy_user",
+      "first_seen_at": "2026-02-10T15:42:47.777374+00:00",
+      "last_seen_at": "2026-02-10T15:42:47.777379+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "smalltalk",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:42:47.777468+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:42:47.777503+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:42:47.777528+00:00",
+            "intent": "smalltalk"
+          }
+        ]
+      },
+      "interest": 0,
+      "last_barin_line": "Careful. People who rush me usually don't last.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "verify_now_user": {
+      "player_id": "verify_now_user",
+      "first_seen_at": "2026-02-10T15:49:07.728773+00:00",
+      "last_seen_at": "2026-02-10T15:49:07.728777+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:49:07.728850+00:00",
+            "intent": "question"
+          }
+        ],
+        "last_line_key": "default_reply_brief"
+      },
+      "interest": 2,
+      "last_barin_line": "Go on.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "thin_cli_user": {
+      "player_id": "thin_cli_user",
+      "first_seen_at": "2026-02-10T15:54:27.693969+00:00",
+      "last_seen_at": "2026-02-10T15:54:27.693972+00:00",
+      "visits": 1,
+      "flags": {
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:54:27.694004+00:00",
+            "intent": "question"
+          }
+        ],
+        "last_line_key": "default_reply"
+      },
+      "interest": 2,
+      "last_barin_line": "Go on. Impress me - or don't.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "turn_test_user": {
+      "player_id": "turn_test_user",
+      "first_seen_at": "2026-02-10T15:55:43.075859+00:00",
+      "last_seen_at": "2026-02-10T16:46:28.204062+00:00",
+      "visits": 5,
+      "flags": {
+        "last_line_key": "default_reply_brief",
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:55:43.075914+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:55:43.075963+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T15:55:43.075990+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T15:55:43.076010+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:59:26.979247+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T15:59:26.979303+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T15:59:26.979337+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T15:59:26.979366+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T16:35:54.869492+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T16:35:54.869543+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T16:35:54.869574+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T16:35:54.869598+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T16:44:30.034888+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T16:44:30.034936+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T16:44:30.034968+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T16:44:30.034994+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T16:46:28.204107+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-10T16:46:28.204151+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-10T16:46:28.204180+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-10T16:46:28.204202+00:00",
+            "intent": "question"
+          }
+        ],
+        "negative_scar_strikes": 4
+      },
+      "interest": 1,
+      "last_barin_line": "Careful. People who rush me usually don't last.",
+      "trust": 0.3,
+      "reputation_cache": "spoken_of",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "turn_cli_user": {
+      "player_id": "turn_cli_user",
+      "first_seen_at": "2026-02-10T15:55:50.307387+00:00",
+      "last_seen_at": "2026-02-10T15:55:50.307391+00:00",
+      "visits": 1,
+      "flags": {
+        "last_line_key": "scold_reply",
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:55:50.307438+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 0,
+      "last_barin_line": "You want answers fast? That's not how this place works.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "sig_align_user": {
+      "player_id": "sig_align_user",
+      "first_seen_at": "2026-02-10T15:59:15.355986+00:00",
+      "last_seen_at": "2026-02-10T15:59:15.355990+00:00",
+      "visits": 1,
+      "flags": {
+        "last_line_key": "default_reply_brief",
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T15:59:15.356043+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 2,
+      "last_barin_line": "Talk. Make it worth my time.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [
+        {
+          "id": "bba9e7b9-560e-42ff-bc21-0d6866b9ed8a",
+          "layer": "medium",
+          "created_at": "2026-02-10T15:59:15.356079+00:00",
+          "fact": "Player said something that felt personal.",
+          "player_claim": "why does this matter?",
+          "world_truth": "Player said: why does this matter?",
+          "barin_belief": "Player said something that felt personal.",
+          "source": "player_claim",
+          "influence": 0.35,
+          "emotion": 0.25,
+          "tags": [],
+          "distorted": false,
+          "distortion_note": ""
+        }
+      ],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "thin_confirm_user": {
+      "player_id": "thin_confirm_user",
+      "first_seen_at": "2026-02-10T16:00:10.093421+00:00",
+      "last_seen_at": "2026-02-10T16:00:10.093425+00:00",
+      "visits": 1,
+      "flags": {
+        "last_line_key": "scold_reply",
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T16:00:10.093473+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 0,
+      "last_barin_line": "You want answers fast? That's not how this place works.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "seed_user": {
+      "player_id": "seed_user",
+      "first_seen_at": "2026-02-10T16:09:57.806893+00:00",
+      "last_seen_at": "2026-02-10T16:09:57.806901+00:00",
+      "visits": 1,
+      "flags": {
+        "last_line_key": "scold_reply",
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T16:09:57.806970+00:00",
+            "intent": "question"
+          }
+        ],
+        "scar_impatient": true
+      },
+      "interest": 0,
+      "last_barin_line": "You want answers fast? That's not how this place works.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "q_user": {
+      "player_id": "q_user",
+      "first_seen_at": "2026-02-10T16:38:16.733789+00:00",
+      "last_seen_at": "2026-02-10T16:38:16.733793+00:00",
+      "visits": 1,
+      "flags": {},
+      "interest": 1,
+      "last_barin_line": null,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    },
+    "seed_user_patch": {
+      "player_id": "seed_user_patch",
+      "first_seen_at": "2026-02-10T16:41:21.132117+00:00",
+      "last_seen_at": "2026-02-10T16:41:21.132121+00:00",
+      "visits": 1,
+      "flags": {
+        "last_line_key": "default_reply_brief",
+        "last_intent": "question",
+        "intent_log": [
+          {
+            "at": "2026-02-10T16:41:21.132188+00:00",
+            "intent": "question"
+          }
+        ]
+      },
+      "interest": 2,
+      "last_barin_line": "Careful. People who rush me usually don't last.",
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "short": [],
+      "medium": [],
+      "long": [],
+      "myth": [],
+      "highest_item_tier": 0
+    }
+  },
+  "caps": {
+    "short": 8,
+    "medium": 12,
+    "long": 6,
+    "myth": 6
+  }
+}

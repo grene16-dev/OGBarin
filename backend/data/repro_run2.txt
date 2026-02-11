@@ -1,0 +1,17 @@
+
+[OGBarin Day 2 Loop] (type 'exit' to quit)
+
+Enter player_id (e.g., john): 
+Barin: Speak, then. I'm listening... for as long as you remain interesting.
+
+You: 
+Barin: Careful. People who rush me usually don't last.
+
+Barin: Speak.
+
+You: 
+Barin: You want answers fast? That's not how this place works.
+
+You: 
+[Saved Barin state. Goodbye.]
+
