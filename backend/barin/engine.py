@@ -1456,14 +1456,31 @@ def process_turn(
     res.state_changed = True
 
     if ((not completed) and stage >= 1 and stall_hit) or force_breaker:
-        wrapper_intent = "clarify" if role_id == "vendor" else "idle"
-        wrapper = select_phrase(
-            role_id,
-            wrapper_intent,
-            prefer_tags=_derive_prefer_tags(role_id, wrapper_intent, p, player_text_low),
-            avoid_texts=recent_phrase_texts,
-            rng=rr,
-        )
+        if role_id == "vendor":
+            vendor_tags = ["business_focused", "clipped", "transactional", "opening"]
+            wrapper = select_phrase(
+                role_id,
+                "greet",
+                prefer_tags=vendor_tags,
+                avoid_texts=recent_phrase_texts,
+                avoid_tags=["terms"],
+                rng=rr,
+            ) or select_phrase(
+                role_id,
+                "idle",
+                prefer_tags=vendor_tags,
+                avoid_texts=recent_phrase_texts,
+                avoid_tags=["terms"],
+                rng=rr,
+            )
+        else:
+            wrapper = select_phrase(
+                role_id,
+                "idle",
+                prefer_tags=_derive_prefer_tags(role_id, "idle", p, player_text_low),
+                avoid_texts=recent_phrase_texts,
+                rng=rr,
+            )
         if not wrapper:
             wrapper = (
                 "Choose one and mean it."

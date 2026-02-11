@@ -3,6 +3,7 @@ from __future__ import annotations
 import pathlib
 import random
 import sys
+import tempfile
 import unittest
 from collections import deque
 
@@ -56,7 +57,29 @@ class TestPhraseBank(unittest.TestCase):
         self.assertIsInstance(chosen, str)
         self.assertTrue(bool(chosen))
 
+    def test_avoid_tags_filters_terms_when_non_terms_exist(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            corpus = pathlib.Path(td) / "phrases.jsonl"
+            corpus.write_text(
+                "\n".join(
+                    [
+                        '{"role_id":"vendor","intent":"greet","text":"Hold period ends at closing.","tags":["terms"],"weight":1.0}',
+                        '{"role_id":"vendor","intent":"greet","text":"State your business.","tags":["opening","clipped"],"weight":1.0}',
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            rr = random.Random(7)
+            chosen = select_phrase(
+                "vendor",
+                "greet",
+                avoid_tags=["terms"],
+                rng=rr,
+                path=str(corpus),
+            )
+            self.assertEqual(chosen, "State your business.")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-

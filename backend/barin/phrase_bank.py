@@ -93,6 +93,7 @@ def select_phrase(
     intent: str,
     prefer_tags: list[str] | None = None,
     avoid_texts: set[str] | None = None,
+    avoid_tags: list[str] | None = None,
     rng: random.Random | None = None,
     *,
     path: str | None = None,
@@ -102,12 +103,15 @@ def select_phrase(
     if not pool:
         return None
 
+    avoid_tag_set = {str(x).strip().lower() for x in (avoid_tags or []) if str(x).strip()}
+    tag_filtered = [p for p in pool if not ({t.lower() for t in p.tags} & avoid_tag_set)]
+    active = tag_filtered if tag_filtered else list(pool)
+
     avoid = {_norm_text(x) for x in (avoid_texts or set())}
-    filtered = [p for p in pool if _norm_text(p.text) not in avoid]
-    active = filtered if filtered else list(pool)
+    filtered = [p for p in active if _norm_text(p.text) not in avoid]
+    active = filtered if filtered else list(active)
 
     preferred = {str(x).strip() for x in (prefer_tags or []) if str(x).strip()}
     rr = rng if rng is not None else random.Random()
     weighted = [(phrase, phrase.weight * (1.0 + _matching_bonus(phrase.tags, preferred))) for phrase in active]
     return _weighted_pick(weighted, rr).text
-
