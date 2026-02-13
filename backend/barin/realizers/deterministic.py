@@ -11,16 +11,25 @@ class DeterministicRealizer(TextRealizer):
     realizer_id = "deterministic"
 
     def realize(self, plan: TurnPlan) -> RealizedText:
-        candidates = [str(x).strip() for x in plan.key_facts if str(x).strip()]
+        max_lines = max(1, int(plan.max_lines or 1))
+        candidates: list[str] = []
+        for item in plan.key_facts:
+            s = str(item).strip()
+            if s:
+                candidates.append(s)
         if not candidates:
             return RealizedText(lines=[], meta={"realizer_id": self.realizer_id})
         if not plan.banned_phrases:
             return RealizedText(
-                lines=candidates[: max(1, int(plan.max_lines or 1))],
+                lines=candidates[:max_lines],
                 meta={"realizer_id": self.realizer_id},
             )
 
-        banned = {str(x).strip() for x in plan.banned_phrases if str(x).strip()}
+        banned: set[str] = set()
+        for item in plan.banned_phrases:
+            s = str(item).strip()
+            if s:
+                banned.add(s)
         banned_canon = {_canon(x) for x in banned}
 
         kept: list[str] = []
@@ -29,7 +38,7 @@ class DeterministicRealizer(TextRealizer):
             if line in banned or canon in banned_canon:
                 continue
             kept.append(line)
-            if len(kept) >= max(1, int(plan.max_lines or 1)):
+            if len(kept) >= max_lines:
                 break
 
         if not kept:

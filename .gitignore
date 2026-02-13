@@ -25,3 +25,15 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local runtime/build artifacts
+logs/
+dist/
+build/
+release/
+*.zip
+*.exe
+
+# Local packaged snapshot (duplicate source tree + binaries)
+OGBarin_TestLauncher_Alpha_01/
+OGBarin_TestLauncher_Alpha_01.zip

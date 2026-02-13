@@ -1,0 +1,48 @@
+from .datamodel import Rumor, RumorState
+from .engine import (
+    band_index_from_trust,
+    boundary_n_for_transition,
+    ensure_rumor_for_player,
+    get_active_rumor,
+    maybe_update_rumor,
+    maybe_surface_rumor_line,
+    maybe_update_rumor_state,
+    mutate_rumor_text,
+    process_rumor_state,
+    should_expire_rumor,
+    should_update_rumor,
+    trust_boundary,
+    trust01_from_trust,
+    trust_pct_from_trust,
+    twist_rumor_on_share,
+)
+from .persistence import (
+    load_rumor_state,
+    load_rumor_state_from_mind,
+    save_rumor_state,
+    save_rumor_state_to_mind,
+)
+
+__all__ = [
+    "Rumor",
+    "RumorState",
+    "band_index_from_trust",
+    "boundary_n_for_transition",
+    "ensure_rumor_for_player",
+    "get_active_rumor",
+    "maybe_update_rumor",
+    "maybe_surface_rumor_line",
+    "maybe_update_rumor_state",
+    "mutate_rumor_text",
+    "process_rumor_state",
+    "should_expire_rumor",
+    "should_update_rumor",
+    "trust_boundary",
+    "trust01_from_trust",
+    "trust_pct_from_trust",
+    "twist_rumor_on_share",
+    "load_rumor_state",
+    "save_rumor_state",
+    "load_rumor_state_from_mind",
+    "save_rumor_state_to_mind",
+]

@@ -98,12 +98,22 @@ class TestRolePlugins(unittest.TestCase):
 
     def test_vendor_haggle_stance_is_explicit(self) -> None:
         vendor_runtime = create_runtime(role_plugin=self.roles_fixture["vendor"], persist_enabled=False)
+        warm = orchestrate_turn(
+            vendor_runtime,
+            npc_id="ogvendor",
+            player_id="vendor_haggle_user",
+            text="hello",
+            session_id="vendor-haggle-s1",
+            seed=123,
+            include_greeting=True,
+            role_plugin=self.roles_fixture["vendor"],
+        )
         result = orchestrate_turn(
             vendor_runtime,
             npc_id="ogvendor",
             player_id="vendor_haggle_user",
             text="I'll pay half.",
-            session_id="vendor-haggle-s1",
+            session_id=warm.session_id,
             seed=123,
             include_greeting=True,
             role_plugin=self.roles_fixture["vendor"],

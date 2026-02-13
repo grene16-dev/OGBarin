@@ -1,0 +1,211 @@
+{
+  "ogbarin": {
+    "npc_id": "ogbarin",
+    "display_name": "Barkeep",
+    "default_role_id": "barkeep",
+    "faction_id": "house",
+    "inventory": [
+      "ledger",
+      "bar towel"
+    ],
+    "job_title": "Barkeep",
+    "traits": {
+      "base_mind_id": "barin",
+      "inventory_id": "bar"
+    },
+    "created_at_iso": "2026-02-12T18:26:05.277651+00:00",
+    "updated_at_iso": "2026-02-12T18:26:05.277654+00:00"
+  },
+  "ogvendor": {
+    "npc_id": "ogvendor",
+    "display_name": "Vendor",
+    "default_role_id": "vendor",
+    "faction_id": "market",
+    "inventory": [
+      "scales",
+      "sealed crate"
+    ],
+    "job_title": "Quartermaster",
+    "traits": {
+      "base_mind_id": "vendor",
+      "inventory_id": "stall"
+    },
+    "created_at_iso": "2026-02-12T18:26:05.277662+00:00",
+    "updated_at_iso": "2026-02-12T18:26:05.277664+00:00"
+  },
+  "oglibrarian": {
+    "npc_id": "oglibrarian",
+    "display_name": "Librarian",
+    "default_role_id": "librarian",
+    "faction_id": "archive",
+    "inventory": [
+      "catalog",
+      "ink pen"
+    ],
+    "job_title": "Archivist",
+    "traits": {
+      "base_mind_id": "librarian",
+      "inventory_id": "shelves"
+    },
+    "created_at_iso": "2026-02-12T18:26:05.277670+00:00",
+    "updated_at_iso": "2026-02-12T18:26:05.277671+00:00"
+  },
+  "ogswaptest": {
+    "npc_id": "ogswaptest",
+    "display_name": "ogswaptest",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {
+      "base_mind_id": "ogswaptest",
+      "inventory_id": "none"
+    },
+    "created_at_iso": "2026-02-12T18:26:05.289247+00:00",
+    "updated_at_iso": "2026-02-12T18:26:05.289248+00:00"
+  },
+  "unknown_npc": {
+    "npc_id": "unknown_npc",
+    "display_name": "unknown_npc",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {
+      "base_mind_id": "unknown_npc",
+      "inventory_id": "none"
+    },
+    "created_at_iso": "2026-02-12T18:26:06.179723+00:00",
+    "updated_at_iso": "2026-02-12T18:26:06.179725+00:00"
+  },
+  "vendor:stall": {
+    "npc_id": "vendor:stall",
+    "display_name": "vendor:stall",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {
+      "base_mind_id": "vendor:stall",
+      "inventory_id": "none"
+    },
+    "created_at_iso": "2026-02-12T18:26:22.081474+00:00",
+    "updated_at_iso": "2026-02-12T18:26:22.081476+00:00"
+  },
+  "barin": {
+    "npc_id": "barin",
+    "display_name": "Barkeep",
+    "default_role_id": "barkeep",
+    "faction_id": "house",
+    "inventory": [
+      "mug",
+      "ledger"
+    ],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-12T19:52:20.720555+00:00",
+    "updated_at_iso": "2026-02-12T19:52:20.720564+00:00"
+  },
+  "sable": {
+    "npc_id": "sable",
+    "display_name": "Librarian",
+    "default_role_id": "librarian",
+    "faction_id": "archive",
+    "inventory": [
+      "index cards",
+      "sealed book"
+    ],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-12T19:52:20.720569+00:00",
+    "updated_at_iso": "2026-02-12T19:53:26.544548+00:00"
+  },
+  "npc_src": {
+    "npc_id": "npc_src",
+    "display_name": "Npc_Src",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-12T21:33:28.692728+00:00",
+    "updated_at_iso": "2026-02-12T21:33:28.692729+00:00"
+  },
+  "npc_dst": {
+    "npc_id": "npc_dst",
+    "display_name": "Npc_Dst",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-12T21:33:28.694457+00:00",
+    "updated_at_iso": "2026-02-12T21:33:28.694458+00:00"
+  },
+  "npc_a": {
+    "npc_id": "npc_a",
+    "display_name": "Npc_A",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-12T21:33:28.698089+00:00",
+    "updated_at_iso": "2026-02-12T21:33:28.698091+00:00"
+  },
+  "npc_b": {
+    "npc_id": "npc_b",
+    "display_name": "Npc_B",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-12T21:33:28.699412+00:00",
+    "updated_at_iso": "2026-02-12T21:33:28.699414+00:00"
+  },
+  "npc_role": {
+    "npc_id": "npc_role",
+    "display_name": "Npc_Role",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-12T21:33:28.700822+00:00",
+    "updated_at_iso": "2026-02-12T21:33:28.700824+00:00"
+  },
+  "dock_keeper": {
+    "npc_id": "dock_keeper",
+    "display_name": "Dock_Keeper",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-13T00:54:03.360386+00:00",
+    "updated_at_iso": "2026-02-13T00:54:03.360387+00:00"
+  },
+  "market_dealer": {
+    "npc_id": "market_dealer",
+    "display_name": "Market_Dealer",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-13T00:54:03.363163+00:00",
+    "updated_at_iso": "2026-02-13T00:54:03.363171+00:00"
+  },
+  "city_vendor": {
+    "npc_id": "city_vendor",
+    "display_name": "City_Vendor",
+    "default_role_id": "barkeep",
+    "faction_id": "neutral",
+    "inventory": [],
+    "job_title": "",
+    "traits": {},
+    "created_at_iso": "2026-02-13T00:54:03.548566+00:00",
+    "updated_at_iso": "2026-02-13T00:54:03.548567+00:00"
+  }
+}

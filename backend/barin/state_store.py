@@ -1,3 +1,7 @@
+# Alpha NPC
+# Copyright (c) 2026 John Monroe
+# All rights reserved.
+
 from __future__ import annotations
 
 import json
@@ -10,9 +14,21 @@ from .schema import BarinMind, PlayerModel, MemoryEvent
 def _from_dict_barin(data: Dict[str, Any]) -> BarinMind:
     mind = BarinMind()
     # Shallow fields
-    for key in ["version", "created_at", "updated_at", "persona", "mood", "caps"]:
+    for key in [
+        "version",
+        "created_at",
+        "updated_at",
+        "persona",
+        "mood",
+        "caps",
+        "role",
+        "role_tags",
+        "faction_rumors",
+    ]:
         if key in data:
             setattr(mind, key, data[key])
+    if not isinstance(getattr(mind, "faction_rumors", None), dict):
+        mind.faction_rumors = {}
 
     # Players
     players_raw = data.get("players", {}) or {}
@@ -135,6 +151,9 @@ def _serialize_mind(mind: BarinMind) -> Dict[str, Any]:
         "updated_at": mind.updated_at,
         "persona": dict(mind.persona),
         "mood": dict(mind.mood),
+        "role": str(getattr(mind, "role", "observer")),
+        "role_tags": list(getattr(mind, "role_tags", []) or []),
+        "faction_rumors": dict(getattr(mind, "faction_rumors", {}) or {}),
         "caps": dict(mind.caps),
         "players": players,
     }

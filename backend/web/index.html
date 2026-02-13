@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OGBarin Mind Test Client</title>
+  <title>OGBarin Test Console</title>
   <style>
     :root {
       --bg: #0f1319;
@@ -40,7 +40,7 @@
     h1 { margin: 0 0 10px; font-size: 22px; }
     .controls {
       display: grid;
-      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
       gap: 10px;
       align-items: end;
     }
@@ -115,40 +115,56 @@
 <body>
   <div class="wrap">
     <div class="panel">
-      <h1>OGBarin Mind Test Client</h1>
+      <h1>OGBarin Test Console</h1>
       <div class="controls">
         <div class="field">
           <label for="player_id">player_id</label>
           <input id="player_id" value="tester" />
         </div>
         <div class="field">
-          <label for="npc_id">npc_id</label>
-          <input id="npc_id" value="ogbarin" />
+          <label for="npc_id">npc</label>
+          <select id="npc_id">
+            <option value="barin" selected>barin</option>
+          </select>
         </div>
         <div class="field">
-          <label for="role_id">role_id</label>
+          <label for="role_id">role</label>
           <select id="role_id">
-            <option value="barkeep" selected>barkeep</option>
-            <option value="vendor">vendor</option>
+            <option value="barkeep" selected>Barkeep</option>
+            <option value="vendor">Vendor</option>
           </select>
+        </div>
+        <div class="field">
+          <label for="custom_role_id">custom role_id (optional)</label>
+          <input id="custom_role_id" placeholder="e.g. librarian" />
         </div>
         <div class="field">
           <label for="session_id">session_id</label>
           <input id="session_id" />
         </div>
         <div class="field">
-          <label for="seed">seed (optional)</label>
-          <input id="seed" type="number" placeholder="blank = null" />
+          <label for="new_npc_id">new npc_id</label>
+          <input id="new_npc_id" placeholder="e.g. sable" />
         </div>
         <div class="field">
-          <label for="include_debug">include_debug</label>
-          <input id="include_debug" type="checkbox" />
+          <label for="new_display_name">display_name</label>
+          <input id="new_display_name" placeholder="e.g. Librarian" />
+        </div>
+        <div class="field">
+          <label for="new_default_role_id">default_role_id</label>
+          <input id="new_default_role_id" placeholder="e.g. librarian" />
+        </div>
+        <div class="field">
+          <label for="new_faction_id">faction_id</label>
+          <input id="new_faction_id" placeholder="e.g. archive" />
         </div>
       </div>
       <div class="buttons" style="margin-top:10px;">
+        <button id="save_npc_btn" type="button">Save NPC</button>
         <button id="new_session_btn" type="button">New Session</button>
-        <button id="reset_btn" type="button">Reset Relationship</button>
-        <button id="clear_btn" type="button">Clear UI</button>
+        <button id="reset_session_btn" type="button">Reset Session</button>
+        <button id="copy_bug_btn" type="button">Copy Bug Report</button>
+        <button id="reset_btn" type="button">Reset Relationship (Explicit)</button>
       </div>
       <div id="status_line" class="status">Ready.</div>
     </div>
@@ -157,7 +173,10 @@
       <div id="transcript" class="transcript"></div>
       <div class="composer" style="margin-top:10px;">
         <textarea id="text" placeholder="Type your message. Enter to send, Shift+Enter for newline."></textarea>
-        <button id="send_btn" type="button">Send</button>
+        <div style="display:grid; gap:6px;">
+          <button id="send_btn" type="button">Send</button>
+          <div id="active_role_id" class="status">Effective role: barkeep</div>
+        </div>
       </div>
     </div>
   </div>
@@ -166,12 +185,19 @@
     const playerEl = document.getElementById("player_id");
     const npcEl = document.getElementById("npc_id");
     const roleEl = document.getElementById("role_id");
+    const customRoleEl = document.getElementById("custom_role_id");
     const sessionEl = document.getElementById("session_id");
-    const seedEl = document.getElementById("seed");
-    const debugEl = document.getElementById("include_debug");
+    const newNpcIdEl = document.getElementById("new_npc_id");
+    const newDisplayNameEl = document.getElementById("new_display_name");
+    const newDefaultRoleEl = document.getElementById("new_default_role_id");
+    const newFactionEl = document.getElementById("new_faction_id");
     const textEl = document.getElementById("text");
     const transcriptEl = document.getElementById("transcript");
     const statusEl = document.getElementById("status_line");
+    const activeRoleEl = document.getElementById("active_role_id");
+    let rolePinnedByUser = false;
+    let serverVersion = { commit: "unknown", tags: [] };
+    const chatHistory = [];
 
     function randomSessionId() {
       if (window.crypto && crypto.randomUUID) {
@@ -196,6 +222,10 @@
       el.textContent = text;
       transcriptEl.appendChild(el);
       transcriptEl.scrollTop = transcriptEl.scrollHeight;
+      chatHistory.push({ ts: new Date().toISOString(), kind, text: String(text) });
+      if (chatHistory.length > 200) {
+        chatHistory.shift();
+      }
     }
 
     function appendJsonDebug(obj) {
@@ -208,18 +238,6 @@
       details.appendChild(pre);
       transcriptEl.appendChild(details);
       transcriptEl.scrollTop = transcriptEl.scrollHeight;
-    }
-
-    function parseOptionalSeed() {
-      const raw = (seedEl.value || "").trim();
-      if (!raw) return null;
-      const n = Number.parseInt(raw, 10);
-      return Number.isFinite(n) ? n : null;
-    }
-
-    function optionalString(value) {
-      const v = (value || "").trim();
-      return v ? v : null;
     }
 
     async function postJson(path, payload) {
@@ -237,6 +255,164 @@
       return { status: res.status, ok: res.ok, body };
     }
 
+    async function loadVersion() {
+      try {
+        const res = await fetch("/api/version");
+        if (!res.ok) return;
+        serverVersion = await res.json();
+      } catch (err) {
+        serverVersion = { commit: "unknown", tags: [] };
+      }
+    }
+
+    function effectiveRoleId() {
+      const custom = (customRoleEl.value || "").trim().toLowerCase();
+      const selected = (roleEl.value || "").trim().toLowerCase();
+      return custom || selected || "barkeep";
+    }
+
+    function updateActiveRoleLabel() {
+      activeRoleEl.textContent = "Effective role: " + effectiveRoleId();
+    }
+
+    async function loadRoles() {
+      const fallback = ["barkeep", "vendor"];
+      let roles = fallback;
+      try {
+        const res = await fetch("/api/roles");
+        if (res.ok) {
+          const body = await res.json();
+          if (body && Array.isArray(body.roles)) {
+            const clean = body.roles
+              .map((x) => String(x || "").trim().toLowerCase())
+              .filter((x) => x.length > 0);
+            if (clean.length > 0) {
+              roles = [...new Set(clean)];
+            }
+          }
+        }
+      } catch (err) {
+        roles = fallback;
+      }
+      roleEl.innerHTML = "";
+      for (const rid of roles) {
+        const opt = document.createElement("option");
+        opt.value = rid;
+        opt.textContent = rid;
+        roleEl.appendChild(opt);
+      }
+      if (roles.includes("barkeep")) {
+        roleEl.value = "barkeep";
+      } else if (roles.length > 0) {
+        roleEl.value = roles[0];
+      }
+      updateActiveRoleLabel();
+    }
+
+    async function loadNpcs(preferredNpcId = "") {
+      const fallback = [{ npc_id: "barin", display_name: "Barkeep", default_role_id: "barkeep", faction_id: "house" }];
+      let npcs = fallback;
+      try {
+        const res = await fetch("/api/npcs");
+        if (res.ok) {
+          const body = await res.json();
+          if (body && Array.isArray(body.npcs)) {
+            const clean = body.npcs
+              .map((x) => {
+                if (x && typeof x === "object") {
+                  return {
+                    npc_id: String(x.npc_id || "").trim().toLowerCase(),
+                    display_name: String(x.display_name || "").trim(),
+                    default_role_id: String(x.default_role_id || "").trim().toLowerCase(),
+                    faction_id: String(x.faction_id || "").trim().toLowerCase(),
+                  };
+                }
+                const sid = String(x || "").trim().toLowerCase();
+                return { npc_id: sid, display_name: sid, default_role_id: "barkeep", faction_id: "neutral" };
+              })
+              .filter((x) => x.npc_id.length > 0);
+            if (clean.length > 0) {
+              npcs = clean;
+            }
+          }
+        }
+      } catch (err) {
+        npcs = fallback;
+      }
+      npcEl.innerHTML = "";
+      for (const npc of npcs) {
+        const opt = document.createElement("option");
+        opt.value = npc.npc_id;
+        opt.textContent = npc.display_name ? (npc.display_name + " (" + npc.npc_id + ")") : npc.npc_id;
+        npcEl.appendChild(opt);
+      }
+      const npcIds = npcs.map((x) => x.npc_id);
+      if (preferredNpcId && npcIds.includes(preferredNpcId)) {
+        npcEl.value = preferredNpcId;
+      } else if (npcIds.includes("barin")) {
+        npcEl.value = "barin";
+      } else if (npcs.length > 0) {
+        npcEl.value = npcs[0].npc_id;
+      }
+      await loadProfileIntoForm();
+    }
+
+    async function loadProfileIntoForm() {
+      const npcId = (npcEl.value || "barin").trim().toLowerCase();
+      try {
+        const res = await fetch("/api/npcs/" + encodeURIComponent(npcId));
+        if (!res.ok) {
+          setStatus("GET /api/npcs/{npc_id} -> HTTP " + res.status, false);
+          return;
+        }
+        const body = await res.json();
+        if (body && typeof body === "object") {
+          const role = String(body.default_role_id || body.role_id || "").trim().toLowerCase();
+          const faction = String(body.faction_id || "").trim().toLowerCase();
+          const displayName = String(body.display_name || "").trim();
+          if (role && !(customRoleEl.value || "").trim() && !rolePinnedByUser) {
+            const hasRole = Array.from(roleEl.options).some((o) => o.value === role);
+            if (hasRole) {
+              roleEl.value = role;
+            }
+          }
+          newNpcIdEl.value = npcId;
+          newFactionEl.value = faction;
+          newDisplayNameEl.value = displayName;
+          newDefaultRoleEl.value = role;
+          updateActiveRoleLabel();
+          setStatus("Profile loaded for " + npcId, true);
+        }
+      } catch (err) {
+        setStatus("Profile load failed", false);
+      }
+    }
+
+    async function saveNpcProfile() {
+      const typedNpc = (newNpcIdEl.value || "").trim().toLowerCase();
+      const selectedNpc = (npcEl.value || "barin").trim().toLowerCase();
+      const npcId = typedNpc || selectedNpc || "barin";
+      const payload = {
+        npc_id: npcId,
+        default_role_id: (newDefaultRoleEl.value || effectiveRoleId()).trim().toLowerCase() || "barkeep",
+        faction_id: (newFactionEl.value || "").trim().toLowerCase() || null,
+        display_name: (newDisplayNameEl.value || "").trim() || null,
+      };
+      try {
+        const { status, ok, body } = await postJson("/api/npcs", payload);
+        setStatus("POST /api/npcs -> HTTP " + status, ok);
+        if (!ok) {
+          appendMessage("system", "System: save NPC failed: " + (body.detail || JSON.stringify(body)));
+          return;
+        }
+        appendMessage("system", "System: NPC saved for " + npcId + ".");
+        await loadNpcs(npcId);
+      } catch (err) {
+        appendMessage("system", "System: save NPC error: " + String(err));
+        setStatus("Network error on /api/npcs", false);
+      }
+    }
+
     async function sendTurn() {
       const msg = (textEl.value || "").trim();
       const playerId = (playerEl.value || "").trim();
@@ -251,25 +427,19 @@
       textEl.value = "";
 
       const payload = {
-        npc_id: optionalString(npcEl.value),
+        npc_id: (npcEl.value || "barin").trim().toLowerCase(),
         player_id: playerId,
         text: msg,
-        role_id: (roleEl.value || "barkeep").trim() || "barkeep",
-        session_id: optionalString(sessionEl.value),
-        seed: parseOptionalSeed(),
-        include_debug: Boolean(debugEl.checked),
+        role_id: effectiveRoleId(),
+        session_id: (sessionEl.value || "").trim() || null,
       };
 
       try {
-        const { status, ok, body } = await postJson("/turn", payload);
-        setStatus("POST /turn -> HTTP " + status, ok);
+        const { status, ok, body } = await postJson("/api/chat", payload);
+        setStatus("POST /api/chat -> HTTP " + status, ok);
         if (!ok) {
           appendMessage("system", "System: " + (body.detail || JSON.stringify(body)));
           return;
-        }
-
-        if (body.session_id) {
-          sessionEl.value = body.session_id;
         }
 
         if (Array.isArray(body.lines)) {
@@ -280,23 +450,21 @@
               appendMessage("npc", String(line));
             }
           }
-        } else if (typeof body.reply === "string") {
-          appendMessage("npc", body.reply);
         } else {
           appendMessage("system", "System: Response parsed but no standard reply shape.");
           appendJsonDebug(body);
         }
       } catch (err) {
         appendMessage("system", "System: request error: " + String(err));
-        setStatus("Network error on /turn", false);
+        setStatus("Network error on /api/chat", false);
       }
     }
 
     async function resetRelationship() {
-      const npcId = (npcEl.value || "").trim();
       const playerId = (playerEl.value || "").trim();
-      if (!npcId || !playerId) {
-        appendMessage("system", "System: npc_id and player_id are required for reset.");
+      const npcId = (npcEl.value || "barin").trim().toLowerCase();
+      if (!playerId) {
+        appendMessage("system", "System: player_id is required for reset.");
         setStatus("Validation error on /reset", false);
         return;
       }
@@ -314,16 +482,51 @@
       }
     }
 
+    async function copyBugReport() {
+      const tail = chatHistory.slice(-20).map((m) => `[${m.ts}] ${m.kind}: ${m.text}`).join("\n");
+      const report = [
+        "OGBarin Bug Report",
+        "timestamp: " + new Date().toISOString(),
+        "npc_id: " + ((npcEl.value || "").trim() || "barin"),
+        "player_id: " + ((playerEl.value || "").trim() || "tester"),
+        "role_id: " + effectiveRoleId(),
+        "session_id: " + ((sessionEl.value || "").trim() || "-"),
+        "commit: " + (serverVersion.commit || "unknown"),
+        "tags: " + ((serverVersion.tags || []).join(",") || "-"),
+        "--- last_messages ---",
+        tail || "(none)"
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(report);
+        appendMessage("system", "System: bug report copied to clipboard.");
+        setStatus("Bug report copied.", true);
+      } catch (err) {
+        appendMessage("system", "System: copy failed; browser blocked clipboard.");
+        setStatus("Clipboard copy failed.", false);
+      }
+    }
+
     document.getElementById("send_btn").addEventListener("click", sendTurn);
     document.getElementById("new_session_btn").addEventListener("click", () => {
       sessionEl.value = randomSessionId();
       appendMessage("system", "System: new session id generated.");
     });
-    document.getElementById("reset_btn").addEventListener("click", resetRelationship);
-    document.getElementById("clear_btn").addEventListener("click", () => {
+    document.getElementById("reset_session_btn").addEventListener("click", () => {
       transcriptEl.innerHTML = "";
-      setStatus("Transcript cleared.", true);
+      chatHistory.length = 0;
+      sessionEl.value = randomSessionId();
+      appendMessage("system", "System: session reset locally (state preserved on server).");
+      setStatus("Session reset.", true);
     });
+    document.getElementById("reset_btn").addEventListener("click", resetRelationship);
+    document.getElementById("copy_bug_btn").addEventListener("click", copyBugReport);
+    document.getElementById("save_npc_btn").addEventListener("click", saveNpcProfile);
+    npcEl.addEventListener("change", loadProfileIntoForm);
+    roleEl.addEventListener("change", () => {
+      rolePinnedByUser = true;
+      updateActiveRoleLabel();
+    });
+    customRoleEl.addEventListener("input", updateActiveRoleLabel);
     textEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
@@ -331,8 +534,16 @@
       }
     });
 
-    sessionEl.value = randomSessionId();
-    setStatus("Ready. Session initialized.", true);
+    async function initConsole() {
+      sessionEl.value = randomSessionId();
+      await loadVersion();
+      await loadRoles();
+      await loadNpcs();
+      updateActiveRoleLabel();
+      setStatus("Ready. Session initialized.", true);
+    }
+
+    initConsole();
   </script>
 </body>
 </html>

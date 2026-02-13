@@ -1,7 +1,7 @@
 {
   "version": "barin_mind_v2",
   "created_at": "2026-02-10T12:35:08.904816+00:00",
-  "updated_at": "2026-02-10T16:46:28.204234+00:00",
+  "updated_at": "2026-02-12T15:44:27.277724+00:00",
   "persona": {
     "baseline": "aloof",
     "traits": "observant, selective, biased, guarded, socially intelligent",
@@ -12,12 +12,29 @@
     "curious": 0.4,
     "irritated": 0.2
   },
+  "role": "guardian of this room",
+  "role_tags": [
+    "barkeep",
+    "guardian",
+    "host",
+    "keeper",
+    "observer"
+  ],
+  "caps": {
+    "short": 8,
+    "medium": 12,
+    "long": 6,
+    "myth": 6
+  },
   "players": {
-    "john": {
+    "ogbarin:john": {
       "player_id": "john",
       "first_seen_at": "2026-02-10T12:35:08.905783+00:00",
-      "last_seen_at": "2026-02-10T15:18:01.001693+00:00",
-      "visits": 14,
+      "last_seen_at": "2026-02-12T14:18:25.556073+00:00",
+      "visits": 16,
+      "trust": -0.37000000000000005,
+      "reputation_cache": "noted",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "smalltalk",
         "intent_log": [
@@ -84,14 +101,51 @@
           {
             "at": "2026-02-10T15:18:06.455089+00:00",
             "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-12T11:29:15.468693+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-12T11:29:31.008895+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-12T14:18:25.557883+00:00",
+            "intent": "silence"
+          },
+          {
+            "at": "2026-02-12T14:18:25.559906+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-12T14:18:25.561186+00:00",
+            "intent": "smalltalk"
           }
         ],
-        "last_line_key": "default_reply"
+        "last_line_key": "default_reply",
+        "npc_id": "ogbarin",
+        "onboarding_stage": 1,
+        "stall_recent": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "negative_scar_strikes": 2,
+        "last_detected_tags": [
+          "ai",
+          "bot",
+          "chatbot",
+          "smalltalk"
+        ],
+        "role_misclassified_last_turn": true,
+        "role_alignment_tags": [],
+        "role_misclassification_ack_pending": false
       },
       "interest": 1,
-      "last_barin_line": null,
-      "trust": -0.32000000000000006,
-      "reputation_cache": "noted",
+      "last_barin_line": "People spend certainty too early.",
       "short": [],
       "medium": [
         {
@@ -145,32 +199,35 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "smoke_user": {
+    "ogbarin:smoke_user": {
       "player_id": "smoke_user",
       "first_seen_at": "2026-02-10T13:57:26.256540+00:00",
       "last_seen_at": "2026-02-10T13:57:39.876467+00:00",
       "visits": 3,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
-        "soft_win_seen_visit": 2
+        "soft_win_seen_visit": 2,
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "smoke_intent": {
+    "ogbarin:smoke_intent": {
       "player_id": "smoke_intent",
       "first_seen_at": "2026-02-10T14:03:07.637967+00:00",
       "last_seen_at": "2026-02-10T14:03:07.637970+00:00",
       "visits": 1,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "demand",
         "intent_log": [
@@ -178,12 +235,11 @@
             "at": "2026-02-10T14:03:07.637990+00:00",
             "intent": "demand"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.08,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -203,14 +259,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "smoke_final": {
+    "ogbarin:smoke_final": {
       "player_id": "smoke_final",
       "first_seen_at": "2026-02-10T14:03:27.714225+00:00",
       "last_seen_at": "2026-02-10T14:03:27.714228+00:00",
       "visits": 1,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "demand",
         "intent_log": [
@@ -218,23 +276,24 @@
             "at": "2026-02-10T14:03:27.714246+00:00",
             "intent": "demand"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.08,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "resmoke_user": {
+    "ogbarin:resmoke_user": {
       "player_id": "resmoke_user",
       "first_seen_at": "2026-02-10T14:09:43.749167+00:00",
       "last_seen_at": "2026-02-10T14:09:43.749171+00:00",
       "visits": 1,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "demand",
         "intent_log": [
@@ -242,12 +301,11 @@
             "at": "2026-02-10T14:09:43.749189+00:00",
             "intent": "demand"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.08,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -267,14 +325,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "opt_patch_user": {
+    "ogbarin:opt_patch_user": {
       "player_id": "opt_patch_user",
       "first_seen_at": "2026-02-10T14:15:46.920022+00:00",
       "last_seen_at": "2026-02-10T14:15:46.920025+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "confession",
         "intent_log": [
@@ -282,12 +342,11 @@
             "at": "2026-02-10T14:15:46.920046+00:00",
             "intent": "confession"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -309,14 +368,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "gpt52_resmoke": {
+    "ogbarin:gpt52_resmoke": {
       "player_id": "gpt52_resmoke",
       "first_seen_at": "2026-02-10T14:16:24.118470+00:00",
       "last_seen_at": "2026-02-10T14:16:24.118473+00:00",
       "visits": 1,
+      "trust": 0.06,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "confession",
         "intent_log": [
@@ -324,12 +385,11 @@
             "at": "2026-02-10T14:16:24.118495+00:00",
             "intent": "confession"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": 0.06,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -351,14 +411,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "variant_user": {
+    "ogbarin:variant_user": {
       "player_id": "variant_user",
       "first_seen_at": "2026-02-10T14:22:10.462165+00:00",
       "last_seen_at": "2026-02-10T14:22:10.462168+00:00",
       "visits": 1,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -370,23 +432,24 @@
             "at": "2026-02-10T14:22:10.968404+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.08,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "report_user": {
+    "ogbarin:report_user": {
       "player_id": "report_user",
       "first_seen_at": "2026-02-10T14:23:43.137462+00:00",
       "last_seen_at": "2026-02-10T14:23:43.137466+00:00",
       "visits": 1,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -398,12 +461,11 @@
             "at": "2026-02-10T14:23:43.639943+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.08,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -423,14 +485,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "polite_user": {
+    "ogbarin:polite_user": {
       "player_id": "polite_user",
       "first_seen_at": "2026-02-10T14:31:34.043247+00:00",
       "last_seen_at": "2026-02-10T14:31:34.043250+00:00",
       "visits": 1,
+      "trust": -0.020000000000000004,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "demand",
         "intent_log": [
@@ -438,12 +502,11 @@
             "at": "2026-02-10T14:31:34.043275+00:00",
             "intent": "demand"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.020000000000000004,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
@@ -463,14 +526,16 @@
           "distorted": false,
           "distortion_note": ""
         }
-      ],
-      "highest_item_tier": 0
+      ]
     },
-    "memhint_fix_user": {
+    "ogbarin:memhint_fix_user": {
       "player_id": "memhint_fix_user",
       "first_seen_at": "2026-02-10T14:31:57.301878+00:00",
       "last_seen_at": "2026-02-10T14:31:57.301882+00:00",
       "visits": 1,
+      "trust": -0.020000000000000004,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "demand",
         "intent_log": [
@@ -482,12 +547,11 @@
             "at": "2026-02-10T14:31:57.847123+00:00",
             "intent": "demand"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.020000000000000004,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -524,14 +588,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "patch_user": {
+    "ogbarin:patch_user": {
       "player_id": "patch_user",
       "first_seen_at": "2026-02-10T14:38:37.777738+00:00",
       "last_seen_at": "2026-02-10T14:38:37.777742+00:00",
       "visits": 1,
+      "trust": -0.08,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "demand",
         "intent_log": [
@@ -544,23 +610,24 @@
             "intent": "demand"
           }
         ],
-        "last_line_key": "demand_reply"
+        "last_line_key": "demand_reply",
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": -0.08,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "decay_test": {
+    "ogbarin:decay_test": {
       "player_id": "decay_test",
       "first_seen_at": "2026-02-10T14:44:04.325492+00:00",
       "last_seen_at": "2026-02-10T14:44:06.629287+00:00",
       "visits": 5,
+      "trust": 0.06,
+      "reputation_cache": "spoken_of",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -586,12 +653,11 @@
           }
         ],
         "last_line_key": "memory_hint_reply",
-        "soft_win_seen_visit": 2
+        "soft_win_seen_visit": 2,
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": 0.06,
-      "reputation_cache": "spoken_of",
       "short": [],
       "medium": [
         {
@@ -681,14 +747,16 @@
           "distorted": false,
           "distortion_note": ""
         }
-      ],
-      "highest_item_tier": 0
+      ]
     },
-    "cooldown_user": {
+    "ogbarin:cooldown_user": {
       "player_id": "cooldown_user",
       "first_seen_at": "2026-02-10T14:46:04.716524+00:00",
       "last_seen_at": "2026-02-10T14:46:04.716528+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -705,12 +773,11 @@
             "intent": "question"
           }
         ],
-        "last_line_key": "default_reply"
+        "last_line_key": "default_reply",
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -732,14 +799,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "jjohn": {
+    "ogbarin:jjohn": {
       "player_id": "jjohn",
       "first_seen_at": "2026-02-10T15:17:30.295456+00:00",
       "last_seen_at": "2026-02-10T15:17:30.295498+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "smalltalk",
         "intent_log": [
@@ -748,23 +817,24 @@
             "intent": "smalltalk"
           }
         ],
-        "last_line_key": "default_reply"
+        "last_line_key": "default_reply",
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "dropin_user": {
+    "ogbarin:dropin_user": {
       "player_id": "dropin_user",
       "first_seen_at": "2026-02-10T15:29:40.502549+00:00",
       "last_seen_at": "2026-02-10T15:29:40.502553+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -777,23 +847,24 @@
             "intent": "question"
           }
         ],
-        "last_line_key": "default_reply"
+        "last_line_key": "default_reply",
+        "npc_id": "ogbarin"
       },
       "interest": 1,
       "last_barin_line": null,
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "persist_state_user": {
+    "ogbarin:persist_state_user": {
       "player_id": "persist_state_user",
       "first_seen_at": "2026-02-10T15:31:30.317220+00:00",
       "last_seen_at": "2026-02-10T15:31:30.317224+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -801,23 +872,24 @@
             "at": "2026-02-10T15:31:30.317314+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 0,
       "last_barin_line": "Careful. People who rush me usually don't last.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "gpt52_review_user": {
+    "ogbarin:gpt52_review_user": {
       "player_id": "gpt52_review_user",
       "first_seen_at": "2026-02-10T15:31:59.058414+00:00",
       "last_seen_at": "2026-02-10T15:31:59.058417+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -826,23 +898,24 @@
             "intent": "question"
           }
         ],
-        "last_line_key": "default_reply"
+        "last_line_key": "default_reply",
+        "npc_id": "ogbarin"
       },
       "interest": 2,
       "last_barin_line": "Go on. You're doing better than most.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "irrev_user": {
+    "ogbarin:irrev_user": {
       "player_id": "irrev_user",
       "first_seen_at": "2026-02-10T15:38:25.505958+00:00",
       "last_seen_at": "2026-02-10T15:38:25.505963+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -855,12 +928,11 @@
             "intent": "question"
           }
         ],
-        "last_line_key": "default_reply"
+        "last_line_key": "default_reply",
+        "npc_id": "ogbarin"
       },
       "interest": 3,
       "last_barin_line": "Fine. You have my attention-for the moment.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
@@ -884,14 +956,16 @@
           "distorted": true,
           "distortion_note": "Myth-layer distortion: exaggerated and simplified."
         }
-      ],
-      "highest_item_tier": 0
+      ]
     },
-    "inertia_user": {
+    "ogbarin:inertia_user": {
       "player_id": "inertia_user",
       "first_seen_at": "2026-02-10T15:39:13.507837+00:00",
       "last_seen_at": "2026-02-10T15:39:13.507840+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -907,12 +981,11 @@
             "at": "2026-02-10T15:39:13.508023+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 0,
       "last_barin_line": "Ask, but don't waste words.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -932,14 +1005,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "noise_policy_user": {
+    "ogbarin:noise_policy_user": {
       "player_id": "noise_policy_user",
       "first_seen_at": "2026-02-10T15:42:47.777374+00:00",
       "last_seen_at": "2026-02-10T15:42:47.777379+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "smalltalk",
         "intent_log": [
@@ -955,23 +1030,24 @@
             "at": "2026-02-10T15:42:47.777528+00:00",
             "intent": "smalltalk"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 0,
       "last_barin_line": "Careful. People who rush me usually don't last.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "verify_now_user": {
+    "ogbarin:verify_now_user": {
       "player_id": "verify_now_user",
       "first_seen_at": "2026-02-10T15:49:07.728773+00:00",
       "last_seen_at": "2026-02-10T15:49:07.728777+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -980,23 +1056,24 @@
             "intent": "question"
           }
         ],
-        "last_line_key": "default_reply_brief"
+        "last_line_key": "default_reply_brief",
+        "npc_id": "ogbarin"
       },
       "interest": 2,
       "last_barin_line": "Go on.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "thin_cli_user": {
+    "ogbarin:thin_cli_user": {
       "player_id": "thin_cli_user",
       "first_seen_at": "2026-02-10T15:54:27.693969+00:00",
       "last_seen_at": "2026-02-10T15:54:27.693972+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_intent": "question",
         "intent_log": [
@@ -1005,25 +1082,26 @@
             "intent": "question"
           }
         ],
-        "last_line_key": "default_reply"
+        "last_line_key": "default_reply",
+        "npc_id": "ogbarin"
       },
       "interest": 2,
       "last_barin_line": "Go on. Impress me - or don't.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "turn_test_user": {
+    "ogbarin:turn_test_user": {
       "player_id": "turn_test_user",
       "first_seen_at": "2026-02-10T15:55:43.075859+00:00",
-      "last_seen_at": "2026-02-10T16:46:28.204062+00:00",
-      "visits": 5,
+      "last_seen_at": "2026-02-12T15:44:27.265039+00:00",
+      "visits": 6,
+      "trust": 0.36,
+      "reputation_cache": "spoken_of",
+      "highest_item_tier": 0,
       "flags": {
-        "last_line_key": "default_reply_brief",
+        "last_line_key": "status_spoken_reply",
         "last_intent": "question",
         "intent_log": [
           {
@@ -1105,25 +1183,58 @@
           {
             "at": "2026-02-10T16:46:28.204202+00:00",
             "intent": "question"
+          },
+          {
+            "at": "2026-02-12T15:44:27.266673+00:00",
+            "intent": "question"
+          },
+          {
+            "at": "2026-02-12T15:44:27.276680+00:00",
+            "intent": "demand"
+          },
+          {
+            "at": "2026-02-12T15:44:27.277191+00:00",
+            "intent": "smalltalk"
+          },
+          {
+            "at": "2026-02-12T15:44:27.277632+00:00",
+            "intent": "question"
           }
         ],
-        "negative_scar_strikes": 4
+        "negative_scar_strikes": 6,
+        "npc_id": "ogbarin",
+        "last_detected_tags": [
+          "question"
+        ],
+        "onboarding_stage": 1,
+        "stall_recent": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "role_misclassified_last_turn": false,
+        "role_alignment_tags": [],
+        "role_misclassification_ack_pending": false,
+        "soft_win_seen": true,
+        "recognition_fired": true,
+        "recognition_followup_pending": false
       },
       "interest": 1,
-      "last_barin_line": "Careful. People who rush me usually don't last.",
-      "trust": 0.3,
-      "reputation_cache": "spoken_of",
+      "last_barin_line": "I watch patterns more than stories.",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "turn_cli_user": {
+    "ogbarin:turn_cli_user": {
       "player_id": "turn_cli_user",
       "first_seen_at": "2026-02-10T15:55:50.307387+00:00",
       "last_seen_at": "2026-02-10T15:55:50.307391+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_line_key": "scold_reply",
         "last_intent": "question",
@@ -1132,23 +1243,24 @@
             "at": "2026-02-10T15:55:50.307438+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 0,
       "last_barin_line": "You want answers fast? That's not how this place works.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "sig_align_user": {
+    "ogbarin:sig_align_user": {
       "player_id": "sig_align_user",
       "first_seen_at": "2026-02-10T15:59:15.355986+00:00",
       "last_seen_at": "2026-02-10T15:59:15.355990+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_line_key": "default_reply_brief",
         "last_intent": "question",
@@ -1157,12 +1269,11 @@
             "at": "2026-02-10T15:59:15.356043+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 2,
       "last_barin_line": "Talk. Make it worth my time.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [
         {
@@ -1182,14 +1293,16 @@
         }
       ],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "thin_confirm_user": {
+    "ogbarin:thin_confirm_user": {
       "player_id": "thin_confirm_user",
       "first_seen_at": "2026-02-10T16:00:10.093421+00:00",
       "last_seen_at": "2026-02-10T16:00:10.093425+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_line_key": "scold_reply",
         "last_intent": "question",
@@ -1198,23 +1311,24 @@
             "at": "2026-02-10T16:00:10.093473+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 0,
       "last_barin_line": "You want answers fast? That's not how this place works.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "seed_user": {
+    "ogbarin:seed_user": {
       "player_id": "seed_user",
       "first_seen_at": "2026-02-10T16:09:57.806893+00:00",
       "last_seen_at": "2026-02-10T16:09:57.806901+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_line_key": "scold_reply",
         "last_intent": "question",
@@ -1224,39 +1338,42 @@
             "intent": "question"
           }
         ],
-        "scar_impatient": true
+        "scar_impatient": true,
+        "npc_id": "ogbarin"
       },
       "interest": 0,
       "last_barin_line": "You want answers fast? That's not how this place works.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "q_user": {
+    "ogbarin:q_user": {
       "player_id": "q_user",
       "first_seen_at": "2026-02-10T16:38:16.733789+00:00",
       "last_seen_at": "2026-02-10T16:38:16.733793+00:00",
       "visits": 1,
-      "flags": {},
-      "interest": 1,
-      "last_barin_line": null,
       "trust": 0.0,
       "reputation_cache": "remembered",
+      "highest_item_tier": 0,
+      "flags": {
+        "npc_id": "ogbarin"
+      },
+      "interest": 1,
+      "last_barin_line": null,
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     },
-    "seed_user_patch": {
+    "ogbarin:seed_user_patch": {
       "player_id": "seed_user_patch",
       "first_seen_at": "2026-02-10T16:41:21.132117+00:00",
       "last_seen_at": "2026-02-10T16:41:21.132121+00:00",
       "visits": 1,
+      "trust": 0.0,
+      "reputation_cache": "remembered",
+      "highest_item_tier": 0,
       "flags": {
         "last_line_key": "default_reply_brief",
         "last_intent": "question",
@@ -1265,23 +1382,15 @@
             "at": "2026-02-10T16:41:21.132188+00:00",
             "intent": "question"
           }
-        ]
+        ],
+        "npc_id": "ogbarin"
       },
       "interest": 2,
       "last_barin_line": "Careful. People who rush me usually don't last.",
-      "trust": 0.0,
-      "reputation_cache": "remembered",
       "short": [],
       "medium": [],
       "long": [],
-      "myth": [],
-      "highest_item_tier": 0
+      "myth": []
     }
-  },
-  "caps": {
-    "short": 8,
-    "medium": 12,
-    "long": 6,
-    "myth": 6
   }
 }

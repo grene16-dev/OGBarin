@@ -1,3 +1,7 @@
+# Alpha NPC
+# Copyright (c) 2026 John Monroe
+# All rights reserved.
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -105,8 +109,16 @@ class BarinMind:
         }
     )
 
+    # Internal self-role state used for identity replies and trust alignment.
+    role: str = "observer"
+    role_tags: List[str] = field(default_factory=lambda: ["observer", "watcher", "keeper"])
+
     # Players Barin has met
     players: Dict[str, PlayerModel] = field(default_factory=dict)
+
+    # Faction-scoped active rumor records:
+    # faction_id -> player_id -> rumor payload dict.
+    faction_rumors: Dict[str, Dict[str, Dict[str, Any]]] = field(default_factory=dict)
 
     # Global memory caps (scarcity is canon)
     caps: Dict[str, int] = field(

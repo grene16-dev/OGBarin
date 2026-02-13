@@ -6,13 +6,17 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
+from backend.runtime_paths import runtime_path
+
 
 @dataclass(frozen=True)
 class Phrase:
     role_id: str
     intent: str
     text: str
+    text_norm: str
     tags: tuple[str, ...]
+    tags_norm: frozenset[str]
     weight: float
 
 
@@ -39,12 +43,13 @@ def _safe_weight(value: object) -> float:
 
 def load_phrase_corpus(path: str | None = None) -> PhraseBank:
     global _CACHED_BANK, _CACHED_PATH
-    corpus_path = Path(path) if path else Path(__file__).resolve().parents[1] / "data" / "phrase_corpus.jsonl"
+    corpus_path = Path(path) if path else runtime_path("backend", "data", "phrase_corpus.jsonl")
     corpus_path = corpus_path.resolve()
     if _CACHED_BANK is not None and _CACHED_PATH == corpus_path:
         return _CACHED_BANK
 
     index: dict[tuple[str, str], list[Phrase]] = {}
+    seen: set[tuple[str, str, str]] = set()
     for raw in corpus_path.read_text(encoding="utf-8").splitlines():
         line = raw.strip()
         if not line:
@@ -55,12 +60,19 @@ def load_phrase_corpus(path: str | None = None) -> PhraseBank:
         text = str(obj.get("text", "")).strip()
         if not role_id or not intent or not text:
             continue
+        text_norm = _norm_text(text)
+        dedupe_key = (role_id, intent, text_norm)
+        if dedupe_key in seen:
+            continue
+        seen.add(dedupe_key)
         tags = tuple(str(x).strip() for x in (obj.get("tags") or []) if str(x).strip())
         phrase = Phrase(
             role_id=role_id,
             intent=intent,
             text=text,
+            text_norm=text_norm,
             tags=tags,
+            tags_norm=frozenset(t.lower() for t in tags),
             weight=_safe_weight(obj.get("weight", 1.0)),
         )
         index.setdefault((role_id, intent), []).append(phrase)
@@ -104,14 +116,14 @@ def select_phrase(
         return None
 
     avoid_tag_set = {str(x).strip().lower() for x in (avoid_tags or []) if str(x).strip()}
-    tag_filtered = [p for p in pool if not ({t.lower() for t in p.tags} & avoid_tag_set)]
+    tag_filtered = [p for p in pool if not (p.tags_norm & avoid_tag_set)]
     active = tag_filtered if tag_filtered else list(pool)
 
     avoid = {_norm_text(x) for x in (avoid_texts or set())}
-    filtered = [p for p in active if _norm_text(p.text) not in avoid]
+    filtered = [p for p in active if p.text_norm not in avoid]
     active = filtered if filtered else list(active)
 
-    preferred = {str(x).strip() for x in (prefer_tags or []) if str(x).strip()}
+    preferred = {str(x).strip().lower() for x in (prefer_tags or []) if str(x).strip()}
     rr = rng if rng is not None else random.Random()
     weighted = [(phrase, phrase.weight * (1.0 + _matching_bonus(phrase.tags, preferred))) for phrase in active]
     return _weighted_pick(weighted, rr).text

@@ -4,7 +4,9 @@ import random
 from typing import Any
 
 from backend.barin.phrase_bank import select_phrase
+from backend.barin.role_pack import RolePack
 from backend.barin.role_contract import RolePlugin
+from backend.barin.roles import register_role
 
 VENDOR_GREETING_LINES = [
     "Don't touch anything.",
@@ -34,6 +36,42 @@ BARKEEP_TO_VENDOR_SUBSTR = [
 
 HAGGLE_KEYWORDS = ("half", "cheaper", "discount", "deal")
 CLARIFY_KEYWORDS = ("clarify", "what do you mean", "details", "terms", "explain")
+
+VENDOR_PACK = RolePack(
+    role_id="vendor",
+    display_name="Vendor",
+    faction_id="house",
+    self_role="quartermaster",
+    role_tags=["vendor", "merchant", "quartermaster", "trader", "broker"],
+    identity_lines=[
+        "I'm the quartermaster here. I price risk and supply.",
+        "I am a vendor first, and I run terms, not rumors.",
+        "Call me a trader if you like, but I keep accounts like a quartermaster.",
+    ],
+    misclassification_lines=[
+        "I'm not your storyteller. I'm here to move goods and terms.",
+        "No priest, no poet. I'm a quartermaster.",
+        "That's not my lane. I deal in stock, price, and risk.",
+    ],
+    opening_lines_cold=[
+        "Inventory first, pleasantries later.",
+        "You looking to buy, sell, or waste time?",
+        "Keep it direct. I run numbers before stories.",
+    ],
+    opening_lines_neutral=[
+        "State your terms. I run this counter like a ledger.",
+        "You've got my attention. Keep it transactional.",
+        "Start with what you need. I'll tell you what it costs.",
+    ],
+    opening_lines_warm=[
+        "Good to see a steady face. Let's do clean business.",
+        "You're early and clear. I can work with that.",
+        "All right, let's talk terms while the market is calm.",
+    ],
+    alignment_tags={"transactional"},
+    misclass_tags={"protective_framing", "questy", "meta_ai"},
+)
+register_role(VENDOR_PACK)
 
 
 class VendorRole(RolePlugin):
